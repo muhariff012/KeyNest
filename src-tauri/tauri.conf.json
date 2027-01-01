@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost"
+    },
+    "windows": [
+      {
+        "center": true,
+        "height": 932,
+        "resizable": true,
+        "title": "KeyNest",
+        "width": 430
+      }
+    ]
+  },
+  "build": {
+    "frontendDist": "../app"
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/icon.png"
+    ],
+    "targets": "all"
+  },
+  "identifier": "app.keynest.vault",
+  "productName": "KeyNest",
+  "version": "1.1.1"
+}

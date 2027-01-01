@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2096%2096%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M14%2044c6%2022%2018%2034%2034%2034s28-12%2034-34c-8%206-20%209-34%209S22%2050%2014%2044Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M20%2036c8-12%2018-18%2028-18s20%206%2028%2018c-9%205-18%207-28%207s-19-2-28-7Z%22%20fill%3D%22%23ffe9a8%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2234%22%20r%3D%2210%22%20stroke%3D%22%237c3aed%22%20stroke-width%3D%226%22/%3E%3Cpath%20d%3D%22M55%2041l13%2013M62%2048l6-6M68%2054l5-5%22%20stroke%3D%22%237c3aed%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<title>KeyNest — Pengelola Password</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#241b3a;--muted:#6f6790;--faint:#9a93b8;
+  --violet:#7c3aed;--violet2:#9333ea;--magenta:#d946ef;--blue:#2563eb;--pink:#ec4899;
+  --good:#059669;--warn:#d97706;--bad:#dc2626;
+  --card:rgba(255,255,255,.72);--card2:rgba(255,255,255,.55);
+  --line:rgba(255,255,255,.85);--shadow:0 12px 34px rgba(109,40,217,.16);
+  --surface:rgba(255,255,255,.76);--surfaceStrong:rgba(255,255,255,.9);
+  --inputBg:rgba(255,255,255,.86);--soft:rgba(237,233,254,.72);
+  --borderSoft:rgba(221,214,254,.55);--accentBorder:rgba(196,181,253,.65);
+  --prose:#3d3560;--navBg:rgba(255,255,255,.84);
+  --sheetBg:linear-gradient(170deg,rgba(255,255,255,.95),rgba(250,245,255,.93));
+  --bg:
+    radial-gradient(560px 420px at 88% -6%,rgba(217,70,239,.38),transparent 62%),
+    radial-gradient(520px 460px at -12% 22%,rgba(124,58,237,.34),transparent 62%),
+    radial-gradient(460px 420px at 105% 78%,rgba(37,99,235,.26),transparent 62%),
+    radial-gradient(420px 380px at 8% 102%,rgba(236,72,153,.28),transparent 62%),
+    linear-gradient(160deg,#f5efff 0%,#fdeefb 46%,#eaf1ff 100%);
+  --r:24px;
+}
+
+/* ---------- tema background ---------- */
+body[data-theme="laut"]{
+  --ink:#102a43;--muted:#486581;--faint:#829ab1;
+  --violet:#0369a1;--violet2:#0284c7;--magenta:#06b6d4;--blue:#2563eb;--pink:#0ea5e9;
+  --soft:rgba(224,242,254,.78);--borderSoft:rgba(186,230,253,.65);--accentBorder:rgba(125,211,252,.7);
+  --shadow:0 12px 34px rgba(3,105,161,.18);--prose:#243b53;
+  --sheetBg:linear-gradient(170deg,rgba(255,255,255,.95),rgba(240,249,255,.93));
+  --bg:
+    radial-gradient(560px 420px at 88% -6%,rgba(34,211,238,.36),transparent 62%),
+    radial-gradient(520px 460px at -12% 22%,rgba(14,165,233,.32),transparent 62%),
+    radial-gradient(460px 420px at 105% 78%,rgba(37,99,235,.25),transparent 62%),
+    radial-gradient(420px 380px at 8% 102%,rgba(45,212,191,.28),transparent 62%),
+    linear-gradient(160deg,#eff6ff 0%,#ecfeff 48%,#e0f2fe 100%);
+}
+body[data-theme="zamrud"]{
+  --ink:#12312a;--muted:#4b6b62;--faint:#7d9a91;
+  --violet:#047857;--violet2:#059669;--magenta:#14b8a6;--blue:#0f766e;--pink:#65a30d;
+  --soft:rgba(209,250,229,.75);--borderSoft:rgba(167,243,208,.65);--accentBorder:rgba(110,231,183,.7);
+  --shadow:0 12px 34px rgba(4,120,87,.18);--prose:#23483f;
+  --sheetBg:linear-gradient(170deg,rgba(255,255,255,.95),rgba(236,253,245,.93));
+  --bg:
+    radial-gradient(560px 420px at 88% -6%,rgba(52,211,153,.34),transparent 62%),
+    radial-gradient(520px 460px at -12% 22%,rgba(16,185,129,.30),transparent 62%),
+    radial-gradient(460px 420px at 105% 78%,rgba(20,184,166,.26),transparent 62%),
+    radial-gradient(420px 380px at 8% 102%,rgba(163,230,53,.25),transparent 62%),
+    linear-gradient(160deg,#ecfdf5 0%,#f0fdf4 48%,#ecfeff 100%);
+}
+body[data-theme="hangat"]{
+  --ink:#3b2416;--muted:#7c5a44;--faint:#a98a74;
+  --violet:#c2410c;--violet2:#ea580c;--magenta:#f59e0b;--blue:#b45309;--pink:#e11d48;
+  --soft:rgba(255,237,213,.8);--borderSoft:rgba(254,215,170,.7);--accentBorder:rgba(253,186,116,.75);
+  --shadow:0 12px 34px rgba(194,65,12,.18);--prose:#553521;
+  --sheetBg:linear-gradient(170deg,rgba(255,255,255,.95),rgba(255,247,237,.93));
+  --bg:
+    radial-gradient(560px 420px at 88% -6%,rgba(251,146,60,.38),transparent 62%),
+    radial-gradient(520px 460px at -12% 22%,rgba(249,115,22,.30),transparent 62%),
+    radial-gradient(460px 420px at 105% 78%,rgba(245,158,11,.28),transparent 62%),
+    radial-gradient(420px 380px at 8% 102%,rgba(244,114,182,.24),transparent 62%),
+    linear-gradient(160deg,#fff7ed 0%,#fffbeb 48%,#fdf2f8 100%);
+}
+body[data-theme="malam"]{
+  --ink:#f4f1ff;--muted:#c3bce0;--faint:#9d94c4;
+  --violet:#8b5cf6;--violet2:#a78bfa;--magenta:#e879f9;--blue:#60a5fa;--pink:#f472b6;
+  --card:rgba(35,30,58,.78);--card2:rgba(35,30,58,.6);
+  --line:rgba(255,255,255,.18);--shadow:0 12px 34px rgba(0,0,0,.38);
+  --surface:rgba(48,41,78,.82);--surfaceStrong:rgba(58,50,92,.94);
+  --inputBg:rgba(24,20,42,.88);--soft:rgba(76,58,140,.55);
+  --borderSoft:rgba(167,139,250,.28);--accentBorder:rgba(167,139,250,.55);
+  --prose:#e6e1fb;--navBg:rgba(32,27,54,.88);
+  --sheetBg:linear-gradient(170deg,rgba(40,34,66,.97),rgba(26,22,46,.96));
+  --bg:
+    radial-gradient(560px 420px at 88% -6%,rgba(217,70,239,.30),transparent 62%),
+    radial-gradient(520px 460px at -12% 22%,rgba(124,58,237,.38),transparent 62%),
+    radial-gradient(460px 420px at 105% 78%,rgba(37,99,235,.28),transparent 62%),
+    radial-gradient(420px 380px at 8% 102%,rgba(236,72,153,.20),transparent 62%),
+    linear-gradient(160deg,#17122b 0%,#241640 48%,#101827 100%);
+}
+html,body{height:100%;height:100dvh}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);overflow:hidden;overscroll-behavior:none;
+  background:var(--bg);
+  background-attachment:fixed;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid rgba(124,58,237,.45);outline-offset:2px}
+#phone{max-width:430px;margin:0 auto;height:100dvh;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:560px){
+  body{padding:22px 0}
+  #phone{height:calc(100dvh - 44px);border-radius:42px;border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 30px 80px rgba(76,29,149,.30),inset 0 1px 0 #fff;overflow:hidden;
+    background:var(--bg)}
+}
+#app{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 18px 22px;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{display:none}
+.noNav{padding-bottom:36px}
+
+/* ---------- umum ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);
+  box-shadow:var(--shadow)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 20px;
+  border-radius:18px;font-weight:750;font-size:16px;text-align:center;width:100%;transition:transform .12s,opacity .12s}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnPrimary{color:#fff;background:linear-gradient(120deg,var(--violet),var(--magenta));
+  box-shadow:0 12px 26px rgba(147,51,234,.38)}
+.btnSoft{background:var(--surface);border:1px solid var(--line);color:var(--violet)}
+.btnDanger{background:rgba(254,226,226,.85);border:1px solid rgba(254,202,202,.9);color:var(--bad)}
+.btnGhost{color:var(--violet);min-height:48px}
+.linkBtn{color:var(--violet);font-weight:700;min-height:44px;padding:10px 6px;font-size:15px}
+.iconBtn{width:46px;height:46px;min-width:46px;border-radius:16px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);color:var(--violet);
+  box-shadow:0 6px 18px rgba(109,40,217,.14)}
+.iconBtn svg,.navBtn svg,.rowIcon svg{width:23px;height:23px}
+.btn svg{width:22px;height:22px;flex:none}
+h1.big{font-size:34px;letter-spacing:-.02em;line-height:1.12}
+.sub{color:var(--muted);font-size:15px;line-height:1.5}
+.sectionTitle{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  margin:24px 4px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sectionTitle .linkBtn{min-height:44px;text-transform:none;letter-spacing:0;font-size:14px}
+.empty{padding:30px 22px;text-align:center;color:var(--muted);line-height:1.55}
+.empty .bigIco{font-size:40px;margin-bottom:8px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13.5px;font-weight:750;color:var(--muted);margin:0 4px 7px}
+.input,select.input,textarea.input{width:100%;min-height:52px;padding:13px 16px;border-radius:16px;
+  background:var(--inputBg);border:1.5px solid var(--accentBorder);font-size:16px;outline:none}
+textarea.input{min-height:88px;resize:vertical;line-height:1.45}
+.input:focus{border-color:var(--violet2);box-shadow:0 0 0 4px rgba(147,51,234,.16)}
+.inputWrap{position:relative}
+.inputWrap .input{padding-right:58px}
+.eyeBtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:48px;height:48px;
+  display:grid;place-items:center;color:var(--muted);border-radius:14px}
+.eyeBtn svg{width:22px;height:22px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin:7px 4px 0}
+.warnBox{display:flex;gap:10px;padding:14px 16px;border-radius:18px;line-height:1.5;font-size:14px;
+  background:rgba(254,243,199,.85);border:1px solid rgba(253,224,171,.95);color:#92400e}
+.alertBox{padding:18px;border-radius:20px;line-height:1.55;font-size:15px;font-weight:650;
+  background:linear-gradient(135deg,rgba(254,226,226,.95),rgba(252,231,243,.95));
+  border:2px solid rgba(244,114,182,.65);color:#881337}
+.alertBox b{font-size:17px}
+.meter{height:9px;border-radius:99px;background:rgba(148,163,184,.30);overflow:hidden;margin-top:9px}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .25s,background .25s;background:#cbd5e1}
+.meterTxt{font-size:13px;font-weight:700;margin-top:6px;color:var(--muted)}
+.checkRow{display:flex;gap:12px;align-items:flex-start;padding:14px 4px;cursor:pointer;min-height:52px}
+.checkRow input{width:26px;height:26px;min-width:26px;accent-color:var(--violet);margin-top:1px}
+.checkRow span{line-height:1.5;font-size:15px}
+.switchRow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:8px 2px}
+.switchRow .t{font-weight:650;font-size:15.5px}
+.switchRow .d{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4}
+.switch{position:relative;width:56px;height:34px;min-width:56px;border-radius:99px;background:rgba(148,163,184,.45);transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.22);transition:left .2s}
+.switch.on{background:linear-gradient(120deg,var(--violet),var(--magenta))}
+.switch.on::after{left:25px}
+input[type=range]{width:100%;height:44px;accent-color:var(--violet)}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:46px;border-radius:13px;font-weight:700;font-size:14.5px;color:var(--muted);padding:8px 4px}
+.seg button.on{background:var(--surfaceStrong);color:var(--violet);box-shadow:0 4px 14px rgba(109,40,217,.16)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:750}
+.chipGood{background:rgba(209,250,229,.9);color:#065f46}.chipWarn{background:rgba(254,243,199,.95);color:#92400e}
+.chipBad{background:rgba(254,226,226,.95);color:#991b1b}.chipInfo{background:rgba(219,234,254,.9);color:#1e40af}
+
+/* ---------- header & nav ---------- */
+.topBar{flex:none;display:flex;align-items:center;gap:12px;padding:18px 18px 6px}
+.topBar h1{font-size:31px;letter-spacing:-.02em;flex:1;min-width:0;overflow-wrap:anywhere}
+.topBar .sub{font-size:13.5px}
+.avatar{width:48px;height:48px;min-width:48px;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  color:#fff;font-weight:800;font-size:19px;background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(147,51,234,.32)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.big{width:92px;height:92px;min-width:92px;font-size:36px;margin:0 auto}
+#bottomNav{position:relative;flex:none;margin:8px 16px calc(12px + env(safe-area-inset-bottom));z-index:40;
+  display:flex;padding:8px;border-radius:28px;background:var(--navBg);
+  border:1px solid var(--line);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+  box-shadow:0 18px 42px rgba(76,29,149,.26)}
+.navBtn{flex:1;min-height:56px;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
+.navBtn.on{color:#fff;background:linear-gradient(125deg,var(--violet),var(--magenta));
+  box-shadow:0 10px 22px rgba(147,51,234,.38)}
+
+/* ---------- baris daftar ---------- */
+.listCard{padding:6px;overflow:hidden}
+.row{display:flex;align-items:center;gap:13px;width:100%;min-height:70px;padding:11px 10px;border-radius:19px;text-align:left}
+.row+.row{border-top:1px solid var(--borderSoft)}
+.row:active{background:var(--soft)}
+.rowMain{flex:1;min-width:0}
+.rowTitle{font-weight:750;font-size:16.5px;overflow-wrap:anywhere;line-height:1.3}
+.rowSub{color:var(--muted);font-size:13.5px;margin-top:2px;overflow-wrap:anywhere;line-height:1.4}
+.logo{width:50px;height:50px;min-width:50px;border-radius:16px;display:grid;place-items:center;overflow:hidden;
+  color:#fff;font-weight:850;font-size:20px;box-shadow:0 7px 16px rgba(76,29,149,.20)}
+.logo img{width:100%;height:100%;object-fit:cover;background:#fff}
+.logo.folder{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.logo.big{width:78px;height:78px;min-width:78px;border-radius:24px;font-size:32px;margin:0 auto}
+.miniBtn{width:46px;height:46px;min-width:46px;border-radius:15px;display:grid;place-items:center;color:var(--violet);
+  background:var(--soft)}
+.miniBtn svg{width:21px;height:21px}
+.miniBtn.starOn{color:#f59e0b;background:rgba(254,243,199,.9)}
+.chev{color:var(--faint);font-size:22px;font-weight:700;padding:0 2px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:14px 2px 2px}
+.crumbs button{min-height:44px;padding:8px 10px;border-radius:12px;font-weight:750;color:var(--violet);font-size:15px}
+.crumbs button.cur{color:var(--ink);background:var(--surface)}
+.crumbs span{color:var(--faint);font-weight:800}
+.searchBox{position:relative;margin-top:14px}
+.searchBox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--faint)}
+.searchBox .input{padding-left:48px;border-radius:20px;min-height:56px}
+
+/* ---------- sambutan / unlock / recovery ---------- */
+.hero{padding:34px 8px 8px;text-align:center}
+.heroMark{width:104px;height:104px;margin:0 auto 20px;border-radius:32px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,var(--violet) 0%,var(--magenta) 58%,var(--pink) 100%);
+  box-shadow:0 24px 48px rgba(147,51,234,.42),inset 0 2px 0 rgba(255,255,255,.45);transform:rotate(-4deg)}
+.heroMark svg{width:54px;height:54px}
+.feat{display:flex;gap:13px;padding:15px 16px;align-items:flex-start}
+.feat+.feat{border-top:1px solid var(--borderSoft)}
+.feat .fi{width:46px;height:46px;min-width:46px;border-radius:15px;display:grid;place-items:center;color:#fff}
+.feat .fi svg{width:23px;height:23px}
+.feat b{display:block;font-size:15.5px;margin-bottom:2px}
+.feat p{color:var(--muted);font-size:13.5px;line-height:1.5}
+.codeList{display:grid;gap:10px;margin:16px 0}
+.codeItem{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:17px;
+  background:var(--surfaceStrong);border:1.5px dashed var(--accentBorder)}
+.codeItem .no{width:30px;height:30px;min-width:30px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--violet),var(--magenta));color:#fff;font-weight:800;font-size:14px}
+.codeItem code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16.5px;
+  font-weight:750;letter-spacing:.06em;overflow-wrap:anywhere}
+
+/* ---------- analisis ---------- */
+.ringWrap{display:flex;flex-direction:column;align-items:center;padding:26px 18px 20px;text-align:center}
+.ring{position:relative;width:176px;height:176px}
+.ring svg{transform:rotate(-90deg)}
+.ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .pct{font-size:44px;font-weight:850;letter-spacing:-.03em}
+.ring .lbl{color:var(--muted);font-size:13px;font-weight:700}
+.statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{padding:16px 8px;text-align:center;border-radius:20px}
+.stat .n{font-size:27px;font-weight:850}
+.stat .l{font-size:12.5px;font-weight:750;color:var(--muted);margin-top:2px}
+.issue{display:flex;gap:12px;padding:15px 16px;align-items:flex-start;width:100%;text-align:left;min-height:64px}
+.issue+.issue{border-top:1px solid var(--borderSoft)}
+.issue .dot{width:38px;height:38px;min-width:38px;border-radius:13px;display:grid;place-items:center}
+.issue .dot svg{width:20px;height:20px}
+.issue b{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.issue p{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:2px}
+
+/* ---------- pengaturan & detail ---------- */
+.menuRow{display:flex;align-items:center;gap:13px;width:100%;min-height:66px;padding:12px 14px;text-align:left;border-radius:19px}
+.menuRow+.menuRow{border-top:1px solid var(--borderSoft)}
+.menuRow .mi{width:44px;height:44px;min-width:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.menuRow .mi svg{width:22px;height:22px}
+.menuRow .mt{flex:1;min-width:0}
+.menuRow .mt b{display:block;font-size:15.5px;overflow-wrap:anywhere}
+.menuRow .mt span{color:var(--muted);font-size:13px;line-height:1.4;display:block;margin-top:1px}
+.kv{padding:14px 16px}
+.kv+.kv{border-top:1px solid var(--borderSoft)}
+.kv .k{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.kv .v{font-size:16px;overflow-wrap:anywhere;line-height:1.5;white-space:pre-wrap}
+.kv .vRow{display:flex;align-items:center;gap:8px}
+.kv .vRow .v{flex:1;min-width:0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.03em}
+.prose{line-height:1.65;font-size:15px}
+.prose h3{font-size:16.5px;margin:18px 0 6px}
+.prose h3:first-child{margin-top:0}
+.prose p{margin-bottom:10px;color:var(--prose)}
+.prose li{margin:0 0 7px 20px;color:var(--prose)}
+
+/* ---------- sheet / modal ---------- */
+#sheetWrap{position:fixed;inset:0;z-index:60;display:none}
+#sheetWrap.on{display:block}
+.sheetBg{position:absolute;inset:0;background:rgba(46,16,101,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;max-height:92dvh;
+  overflow-y:auto;overflow-x:hidden;border-radius:32px 32px 0 0;padding:12px 20px calc(26px + env(safe-area-inset-bottom));
+  background:var(--sheetBg);
+  border:1px solid var(--line);box-shadow:0 -22px 60px rgba(46,16,101,.35);scrollbar-width:none;
+  animation:up .28s cubic-bezier(.32,.9,.35,1)}
+.sheet::-webkit-scrollbar{display:none}
+@keyframes up{from{transform:translate(-50%,46px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
+.grab{width:46px;height:5px;border-radius:99px;background:rgba(148,163,184,.55);margin:2px auto 14px}
+.sheetHead{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sheetHead h2{flex:1;font-size:22px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.genBox{padding:16px;border-radius:20px;background:var(--soft);border:1px solid var(--accentBorder);margin:-2px 0 14px}
+.genBox .lenRow{display:flex;align-items:center;gap:12px}
+.genBox .lenVal{font-weight:850;font-size:19px;min-width:64px;text-align:right;color:var(--violet)}
+.logoPrev{display:flex;align-items:center;gap:13px;margin-top:4px}
+#toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  z-index:90;max-width:min(400px,calc(100vw - 36px));padding:14px 20px;border-radius:18px;text-align:center;
+  background:rgba(36,27,58,.94);color:#fff;font-weight:650;font-size:14.5px;line-height:1.45;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 16px 38px rgba(36,27,58,.4)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:rgba(153,27,27,.96)}
+.stack{display:grid;gap:11px}
+.mt14{margin-top:14px}.mt20{margin-top:20px}.center{text-align:center}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid rgba(167,139,250,.35);
+  border-top-color:var(--violet);animation:sp 0.8s linear infinite;margin:70px auto 16px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* ---------- anti teks keluar frame ---------- */
+*,*::before,*::after{min-width:0}
+img,svg{max-width:100%}
+#phone,#app,.scroll,.card,.sheet,.listCard{max-width:100%}
+p,h1,h2,h3,b,span,div,button,label,li{overflow-wrap:anywhere}
+.btn{white-space:normal;line-height:1.35}
+.input,select.input,textarea.input{max-width:100%}
+select.input{text-overflow:ellipsis}
+.feat>div,.issue>span:last-child,.switchRow>div:first-child,.checkRow span,
+.warnBox>div,.menuRow .mt,.rowMain,.kv,.prose,.genBox,.logoPrev>div{min-width:0;overflow-wrap:anywhere}
+.sectionTitle>span{min-width:0}
+.seg button{min-width:0;line-height:1.25;overflow-wrap:anywhere}
+.stat .l,.navBtn span{overflow-wrap:anywhere;line-height:1.25}
+.codeItem code{word-break:break-all}
+.topBar .sub{overflow-wrap:anywhere;line-height:1.4}
+.menuRow .mt b,.menuRow .mt span{overflow-wrap:anywhere}
+.hint,.sub,.rowSub,.feat p,.issue p{overflow-wrap:anywhere}
+
+/* ---------- keterangan lengkap (klik untuk membuka) ---------- */
+.expand{border-radius:19px}
+.expand+.expand,.expand+.menuRow,.menuRow+.expand{border-top:1px solid var(--borderSoft)}
+.expandBtn{display:flex;align-items:center;gap:13px;width:100%;min-height:66px;padding:12px 14px;text-align:left;border-radius:19px}
+.expandBtn .mi{width:44px;height:44px;min-width:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.expandBtn .mi svg{width:22px;height:22px}
+.expandBtn .mt{flex:1;min-width:0}
+.expandBtn .mt b{display:block;font-size:15.5px;overflow-wrap:anywhere}
+.expandBtn .mt span{color:var(--muted);font-size:13px;line-height:1.4;display:block;margin-top:1px;overflow-wrap:anywhere}
+.expandBtn .chev{transition:transform .22s}
+.expand.open .expandBtn .chev{transform:rotate(90deg)}
+.expandBody{display:none;padding:2px 16px 18px 71px}
+.expand.open .expandBody{display:block;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.expandInline{margin-top:12px;border:1px solid var(--borderSoft);border-radius:17px;background:var(--card2)}
+.expandInline .expandBtn{min-height:54px;padding:10px 13px}
+.expandInline .expandBody{padding:0 14px 14px}
+.expandInline .expandBtn .mt b{font-size:14.5px;color:var(--violet)}
+
+/* ---------- pilihan tema ---------- */
+.themeGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.themeBtn{min-height:82px;padding:10px 3px 8px;border-radius:18px;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;gap:7px;border:2px solid transparent;
+  background:var(--card2);color:var(--muted);font-size:11.5px;font-weight:750;line-height:1.25;text-align:center}
+.themeBtn .swatch{width:36px;height:36px;min-width:36px;border-radius:50%;border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 14px rgba(0,0,0,.18);display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900}
+.themeBtn.on{border-color:var(--violet);color:var(--ink);background:var(--surfaceStrong)}
+@media(max-width:380px){
+  .scroll{padding:8px 12px 20px}
+  .topBar{padding:14px 12px 4px;gap:9px}
+  .topBar h1{font-size:27px}
+  #bottomNav{margin:6px 10px calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:24px}
+  .navBtn{min-height:52px;font-size:11px;border-radius:18px}
+  .card{border-radius:20px}
+  .menuRow,.expandBtn{padding:11px 10px;gap:10px}
+  .menuRow .mi,.expandBtn .mi{width:40px;height:40px;min-width:40px}
+  .expandBody{padding:2px 13px 16px}
+  .row{padding:10px 8px;gap:10px}
+  .logo{width:46px;height:46px;min-width:46px}
+  .btn{font-size:15px;padding:12px 14px}
+  h1.big{font-size:30px}
+  .seg button{font-size:13px;padding:8px 2px}
+  .sheet{padding-left:16px;padding-right:16px}
+  .stat .n{font-size:24px}
+  .themeGrid{gap:5px}
+  .themeBtn{min-height:76px;font-size:10.5px;padding:8px 1px 7px}
+  .themeBtn .swatch{width:32px;height:32px;min-width:32px}
+  .codeItem{padding:13px 12px;gap:9px}
+  .codeItem code{font-size:15px}
+}
+@media(max-width:330px){
+  .navBtn{font-size:10px}
+  .iconBtn{width:42px;height:42px;min-width:42px}
+  .avatar{width:44px;height:44px;min-width:44px}
+  .miniBtn{width:42px;height:42px;min-width:42px}
+}
+
+
+/* ---------- KeyNest v1.1.1: jarak aman teks & elemen utuh ---------- */
+.scroll{padding:14px 20px 26px}
+.topBar{padding:calc(16px + env(safe-area-inset-top)) 20px 8px;gap:10px}
+.topBar>div{flex:1;min-width:0}
+.topBar .iconBtn,.topBar>button{flex:none}
+.topBar h1{font-size:30px;line-height:1.15;padding-right:4px}
+.topBar .sub{padding-right:6px}
+.sectionTitle{margin:24px 6px 10px}
+.hint{margin:8px 6px 0;padding-inline:2px}
+.field label{margin:0 6px 7px}
+.card{overflow:hidden}
+.empty{padding:30px 26px}
+.feat{padding:16px 18px}
+.menuRow,.expandBtn{padding:12px 16px}
+.expandBody{padding:2px 18px 18px}
+.expandInline .expandBody{padding:0 16px 16px}
+.kv{padding:14px 18px}
+.prose{padding-inline:2px}
+.row{padding:11px 12px}
+.listCard{padding:6px}
+.warnBox,.alertBox{padding:16px 18px}
+.genBox{padding:16px 18px}
+.sheet{padding:12px 22px calc(28px + env(safe-area-inset-bottom))}
+.hero{padding:34px 14px 8px}
+.heroMark{background:linear-gradient(140deg,var(--violet) 0%,var(--magenta) 58%,var(--pink) 100%);transform:none}
+.heroMark svg{width:76px;height:76px}
+.themeBtn{min-height:88px;padding:10px 4px 9px}
+.stat{padding:16px 10px}
+#toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+.btn{padding:13px 22px}
+.input,select.input,textarea.input{padding:13px 17px}
+.inputWrap .input{padding-right:60px}
+.searchBox .input{padding-left:50px}
+@media(max-width:380px){
+  .scroll{padding:10px 16px 22px}
+  .topBar{padding:calc(14px + env(safe-area-inset-top)) 16px 6px}
+  .menuRow,.expandBtn{padding:11px 13px}
+  .expandBody{padding:2px 15px 16px}
+  .sheet{padding-left:18px;padding-right:18px}
+  .empty{padding:26px 20px}
+  .feat{padding:14px 15px}
+  .kv{padding:13px 15px}
+}
+.genBox .lenVal{min-width:78px;white-space:nowrap}.genBox .lenRow input{flex:1;min-width:0}.heroMark{overflow:hidden;padding:0}
+
+/* ---------- KeyNest v1.1.1: semua simbol SVG lokal + Pengaturan rapi ---------- */
+.chev{display:inline-grid;place-items:center;width:24px;height:24px;min-width:24px;color:var(--faint)}
+.chev svg{width:20px;height:20px;display:block}
+.crumbChev{display:inline-grid;place-items:center;width:18px;height:18px;color:var(--faint)}
+.crumbChev svg{width:15px;height:15px}
+.favStar{display:inline-grid;place-items:center;width:18px;height:18px;color:#f59e0b;vertical-align:-3px;margin-left:4px}
+.favStar svg{width:17px;height:17px}
+.titleIco{display:inline-flex;align-items:center;gap:7px}
+.titleIco svg{width:17px;height:17px;color:#f59e0b;flex:none}
+.linkBtn{display:inline-flex;align-items:center;gap:5px}
+.linkIco{display:inline-grid;place-items:center;width:18px;height:18px}
+.linkIco svg{width:16px;height:16px}
+.empty .bigIco{width:64px;height:64px;margin:0 auto 14px;border-radius:21px;display:grid;place-items:center;background:var(--soft);color:var(--violet)}
+.empty .bigIco svg{width:32px;height:32px}
+.empty .folderIco{color:#ea580c}.empty .okIco{color:var(--good)}
+.stat .l{display:flex;align-items:center;justify-content:center;gap:6px}
+.statIco{display:inline-grid;place-items:center;width:18px;height:18px;flex:none}
+.statIco svg{width:17px;height:17px}
+.goodIco{color:var(--good)}.warnIco{color:var(--warn)}.badIco{color:var(--bad)}
+.chip svg{width:15px;height:15px;flex:none}
+.alertIco{display:inline-grid;place-items:center;width:26px;height:26px;vertical-align:-7px;margin-right:4px;color:#be123c}
+.alertIco svg{width:24px;height:24px}
+.genTitle{display:inline-flex;align-items:center;gap:8px}
+.genTitle svg{width:21px;height:21px;color:var(--violet)}
+.btn svg{width:20px;height:20px}
+.heroMark svg{width:84px;height:84px}
+/* Pengaturan: satu kolom, kartu sejajar, jarak aman */
+.settingsStack{display:grid;gap:16px;margin-top:14px}
+.settingsStack .sectionTitle{margin:8px 6px -6px}
+.profileCard{padding:20px}
+.profileHead{display:flex;align-items:center;gap:16px;padding:2px 2px 18px;border-bottom:1px solid var(--borderSoft)}
+.profileHead .avatar{width:68px;height:68px;min-width:68px;font-size:27px}
+.profileMeta{flex:1;min-width:0}
+.profileMeta h2{font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.profileMeta p{color:var(--muted);font-size:14px;line-height:1.45;margin-top:3px}
+.profileForm{padding-top:18px}
+.profileActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.profileActions .btn{min-height:52px;padding:12px 10px;font-size:15px}
+.profileRemove{margin-top:10px}
+.themeCard{padding:20px}
+.cardHead{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px}
+.cardHead .mi{width:44px;height:44px;min-width:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.cardHead .mi svg{width:22px;height:22px}
+.cardHead h2,.cardHead h3{font-size:19px;line-height:1.25}
+.cardHead p{color:var(--muted);font-size:14px;line-height:1.45;margin-top:3px}
+.themeGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.themeBtn{height:96px;min-height:96px;padding:10px 3px 8px;justify-content:flex-start}
+.themeBtn .swatch{width:36px;height:36px;min-width:36px}
+.themeBtn .swatch svg{width:19px;height:19px}
+.themeBtn .themeName{min-height:30px;display:grid;place-items:center;line-height:1.25}
+.createCard{padding:20px}
+.questionGrid{display:grid;gap:2px;margin-top:14px}
+.securityCard{padding:20px}
+.autolockSeg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.settingsStack .listCard{padding:6px}
+.settingsStack .menuRow,.settingsStack .expandBtn{min-height:68px;padding:12px 14px}
+.settingsStack .expandBody{padding:4px 18px 18px}
+.versionLine{text-align:center;color:var(--muted);font-size:13px;padding:2px 10px 4px}
+@media(max-width:380px){
+  .profileCard,.themeCard,.createCard,.securityCard{padding:17px 15px}
+  .profileHead{gap:13px}.profileHead .avatar{width:60px;height:60px;min-width:60px;font-size:24px}
+  .profileActions{grid-template-columns:1fr 1fr;gap:8px}
+  .profileActions .btn{font-size:14px;padding:11px 6px}
+  .themeGrid{gap:5px}.themeBtn{height:90px;min-height:90px;font-size:10.5px}
+  .themeBtn .swatch{width:32px;height:32px;min-width:32px}
+  .settingsStack .menuRow,.settingsStack .expandBtn{padding:11px 11px;gap:10px}
+}
+@media(max-width:330px){.profileActions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="app"></div>
+</div>
+<div id="sheetWrap"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="photoInput" accept="image/*" hidden>
+<script>
+"use strict";
+/* ================= util ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=> "id"+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const DAY=86400000;
+function parseTime(v){
+  if(v==null||v==="")return 0;
+  if(typeof v==="number")return v<1e12?v*1000:v;
+  const t=Date.parse(v);return isNaN(t)?0:t;
+}
+function fmtDate(v){const t=parseTime(v);if(!t)return "—";
+  return new Date(t).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});}
+let toastTimer=null;
+function toast(msg,err){
+  const t=$("#toast");t.textContent=msg;t.className="on"+(err?" err":"");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className="";},3400);
+}
+async function copyText(text,label){
+  try{await navigator.clipboard.writeText(text);}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");}catch(_){}
+    ta.remove();
+  }
+  toast((label||"Tersalin")+" — clipboard dibersihkan otomatis dalam 30 detik.");
+  setTimeout(()=>{try{navigator.clipboard.writeText("");}catch(e){}},30000);
+}
+function pwStrength(pw){
+  pw=String(pw||"");let s=0;
+  if(pw.length>=8)s++;if(pw.length>=12)s++;if(pw.length>=16)s++;
+  if(/[a-z]/.test(pw)&&/[A-Z]/.test(pw))s++;
+  if(/\d/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;
+  const pct=[4,18,36,54,72,88,100][s];
+  const label=["Sangat lemah","Sangat lemah","Lemah","Cukup","Kuat","Sangat kuat","Luar biasa kuat"][s];
+  const color=s<=2?"#dc2626":s===3?"#d97706":s===4?"#65a30d":"#059669";
+  return{score:s,pct,label,color};
+}
+function classify(pw,reused){
+  pw=String(pw||"");
+  if(reused||pw.length<8)return"risk";
+  if(pw.length<12||pwStrength(pw).score<4)return"weak";
+  return"strong";
+}
+const PALETTE=["#7c3aed","#2563eb","#db2777","#059669","#d97706","#0891b2","#9333ea","#dc2626"];
+function colorFor(name){let h=0;const s=String(name||"?");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length];}
+function initialOf(name){const s=String(name||"?").trim();return s?s[0].toUpperCase():"?";}
+function logoHtml(item,cls){
+  return `<div class="logo ${cls||""}" style="background:linear-gradient(135deg,${colorFor(item&&item.name)},${colorFor((item&&item.name)+"x")})">${esc(initialOf(item&&item.name))}</div>`;
+}
+
+/* ================= ikon SVG original ================= */
+const I={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.5z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  folder:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2.2 2.6h6.8A2.5 2.5 0 0 1 21 9.1v8.4a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+  starFill:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.9 5.2A9.8 9.8 0 0 1 12 5c6 0 9.5 7 9.5 7a17.6 17.6 0 0 1-3 3.7M6.6 6.9C3.8 8.9 2.5 12 2.5 12S6 19 12 19c1.5 0 2.9-.4 4.1-1"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7.5l3 3M13.8 10.2l2.4 2.4"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4.2 1.2L5 16z"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5V8h-4.5"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 8 12l6.5 7"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  checkCircle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',
+  dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>',
+  logo:'<svg viewBox="0 0 96 96" fill="none" aria-label="Logo KeyNest" role="img"><circle cx="60" cy="27" r="12" stroke="#fde68a" stroke-width="7"/><path d="M51 36 34 53M42 45l7 7M36 51l6 6" stroke="#fde68a" stroke-width="7" stroke-linecap="round"/><path d="M12 52c4 20 18 32 36 32s32-12 36-32c-10 6-22 9-36 9S22 58 12 52Z" fill="#fff" opacity=".97"/><path d="M25 68l11-4M43 73l11-4M61 68l11-4" stroke="#d97706" stroke-width="4" stroke-linecap="round"/></svg>'
+};
+/* ================= backend aplikasi / pratinjau lokal ================= */
+const TAURI=(window.__TAURI__&&window.__TAURI__.core&&window.__TAURI__.core.invoke)?window.__TAURI__.core.invoke:null;
+const IS_DEMO=!TAURI;
+
+const Mock=(()=>{
+  let exists=false,unlocked=false,master="",answers=[],codes=[];
+  let profile={name:"",photo:""};
+  let folders=[],entries=[];
+  const norm=s=>String(s||"").trim().toLowerCase();
+  const normCode=s=>String(s||"").replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+  function genCode(){
+    const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";
+    const buf=new Uint32Array(15);crypto.getRandomValues(buf);
+    for(let i=0;i<15;i++)s+=chars[buf[i]%chars.length];
+    return s.slice(0,4)+"-"+s.slice(4,8)+"-"+s.slice(8,12)+"-"+s.slice(12);
+  }
+  function simplePdf(list){
+    const lines=["KeyNest - Recovery Code","","JANGAN berikan kode ini kepada siapa pun.","Simpan di tempat aman, terpisah dari HP/komputer.",""]
+      .concat(list.map((c,i)=>(i+1)+".  "+c));
+    const escPdf=s=>s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+    let content="BT /F1 15 Tf 56 790 Td 24 TL ";
+    lines.forEach((l,i)=>{content+=(i?"T* ":"")+"("+escPdf(l)+") Tj ";});
+    content+="ET";
+    const objs=[
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+      "<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"
+    ];
+    let pdf="%PDF-1.4\n";const offsets=[];
+    objs.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n";});
+    const xref=pdf.length;
+    pdf+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";
+    offsets.forEach(o=>{pdf+=String(o).padStart(10,"0")+" 00000 n \n";});
+    pdf+="trailer\n<< /Size "+(objs.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+    return btoa(unescape(encodeURIComponent(pdf)));
+  }
+  return {
+    vault_status:async()=>({exists,unlocked,profile_name:profile.name,has_photo:!!profile.photo}),
+    create_vault:async({password,answers:a,profileName})=>{
+      if(exists)throw "Brankas sudah dibuat.";
+      if(!password||password.length<8)throw "Password utama minimal 8 karakter.";
+      master=password;answers=(a||[]).map(norm);
+      profile={name:String(profileName||"").trim(),photo:profile.photo||""};
+      codes=[genCode(),genCode(),genCode(),genCode(),genCode()];
+      exists=true;unlocked=true;folders=[];entries=[];
+      return{recovery_codes:codes.slice()};
+    },
+    unlock:async({password})=>{if(password!==master)throw "Password utama salah. Coba lagi pelan-pelan.";unlocked=true;return true;},
+    unlock_recovery:async({code})=>{
+      if(!codes.some(c=>normCode(c)===normCode(code)))throw "Recovery code tidak cocok. Periksa lagi setiap karakternya.";
+      unlocked=true;return true;},
+    unlock_answers:async({answers:a})=>{
+      const given=(a||[]).map(norm);
+      if(given.length!==3||given.some((v,i)=>v!==answers[i]))throw "Jawaban belum cocok. Ingat-ingat lagi jawaban saat membuat brankas.";
+      unlocked=true;return true;},
+    change_master_password:async({oldPassword,newPassword})=>{
+      if(oldPassword!==master)throw "Password utama lama salah.";
+      if(!newPassword||newPassword.length<8)throw "Password baru minimal 8 karakter.";
+      master=newPassword;return true;},
+    lock:async()=>{unlocked=false;return true;},
+    get_vault:async()=>{
+      if(!unlocked)throw "Brankas masih terkunci.";
+      return JSON.parse(JSON.stringify({folders,entries,profile}));},
+    save_folder:async({folder})=>{
+      const f={id:folder.id||uid(),name:String(folder.name||"").trim(),parent_id:folder.parent_id||null};
+      if(!f.name)throw "Nama folder tidak boleh kosong.";
+      const i=folders.findIndex(x=>x.id===f.id);
+      if(i>=0)folders[i]=f;else folders.push(f);
+      return JSON.parse(JSON.stringify(f));},
+    delete_folder:async({id})=>{
+      const kill=new Set([id]);let grew=true;
+      while(grew){grew=false;folders.forEach(f=>{if(f.parent_id&&kill.has(f.parent_id)&&!kill.has(f.id)){kill.add(f.id);grew=true;}});}
+      folders=folders.filter(f=>!kill.has(f.id));
+      entries=entries.filter(e=>!kill.has(e.folder_id));
+      return true;},
+    save_entry:async({entry})=>{
+      const e={id:entry.id||uid(),folder_id:entry.folder_id||null,name:String(entry.name||"").trim(),
+        username:entry.username||"",password:entry.password||"",url:entry.url||"",notes:entry.notes||"",
+        favorite:!!entry.favorite,logo:"",updated:Date.now()};
+      if(!e.name)throw "Nama tidak boleh kosong.";
+      const i=entries.findIndex(x=>x.id===e.id);
+      if(i>=0)entries[i]=e;else entries.push(e);
+      return JSON.parse(JSON.stringify(e));},
+    delete_entry:async({id})=>{entries=entries.filter(e=>e.id!==id);return true;},
+    save_profile:async({name,photo})=>{profile={name:String(name||"").trim()||profile.name,photo:photo||""};return true;},
+    generate_password:async({length,numbers,symbols,uppercase,lowercase})=>{
+      let pool="";
+      if(lowercase)pool+="abcdefghjkmnpqrstuvwxyz";
+      if(uppercase)pool+="ABCDEFGHJKLMNPQRSTUVWXYZ";
+      if(numbers)pool+="23456789";
+      if(symbols)pool+="!@#$%^&*()-_=+[]{}?";
+      if(!pool)pool+="abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const n=Math.max(4,Math.min(128,length||16));let out="";
+      const buf=new Uint32Array(n);crypto.getRandomValues(buf);
+      for(let i=0;i<n;i++)out+=pool[buf[i]%pool.length];
+      return out;},
+    export_recovery_pdf:async({codes:c})=>simplePdf(c||[])
+  };
+})();
+
+async function invoke(cmd,args){
+  if(TAURI)return TAURI(cmd,args||{});
+  if(!Mock[cmd])throw "Perintah tidak dikenal: "+cmd;
+  return Mock[cmd](args||{});
+}
+function errText(e){
+  if(typeof e==="string")return e;
+  if(e&&e.message)return e.message;
+  return "Terjadi kesalahan. Coba lagi ya.";
+}
+
+/* ================= state ================= */
+const S={
+  view:"loading",           // loading | welcome | unlock | app | recovery
+  tab:"home",
+  status:{exists:false,unlocked:false,profile_name:"",has_photo:false},
+  vault:{folders:[],entries:[],profile:{name:"",photo:""}},
+  browseOnly:false,
+  folderId:null,
+  query:"",
+  sheet:null,               // {type, ...}
+  detailShowPw:false,
+  entryDraft:null,
+  gen:{length:16,numbers:true,symbols:true,uppercase:true,lowercase:true},
+  recoveryCodes:[],recoverySaved:false,
+  forgotMode:"code",
+  autoLockMin:parseInt(localStorage.getItem("keynest_autolock")||"5",10),
+  theme:localStorage.getItem("keynest_theme")||"senja",
+  expanded:{},
+  busy:false
+};
+let autoTimer=null;
+const THEMES=[
+  ["senja","Ungu Senja","linear-gradient(135deg,#7c3aed,#d946ef)"],
+  ["laut","Biru Laut","linear-gradient(135deg,#0369a1,#22d3ee)"],
+  ["zamrud","Hijau Zamrud","linear-gradient(135deg,#047857,#34d399)"],
+  ["hangat","Oranye Hangat","linear-gradient(135deg,#ea580c,#f59e0b)"],
+  ["malam","Malam Gelap","linear-gradient(135deg,#241640,#7c3aed)"]
+];
+function applyTheme(){
+  if(!THEMES.some(t=>t[0]===S.theme))S.theme="senja";
+  document.body.dataset.theme=S.theme;
+}
+function armAutoLock(){
+  clearTimeout(autoTimer);
+  if(!S.status.exists||!S.status.unlocked||!S.autoLockMin)return;
+  autoTimer=setTimeout(()=>{doLock(true);},S.autoLockMin*60000);
+}
+["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{
+  if(S.status.unlocked)armAutoLock();
+},{passive:true}));
+
+async function refreshStatus(){
+  S.status=await invoke("vault_status");
+}
+async function loadVault(){
+  if(S.status.exists&&S.status.unlocked){
+    S.vault=await invoke("get_vault");
+    S.vault.folders=S.vault.folders||[];
+    S.vault.entries=S.vault.entries||[];
+    S.vault.profile=S.vault.profile||{name:S.status.profile_name||"",photo:""};
+  }else if(S.browseOnly){
+    S.vault={folders:[],entries:[],profile:{name:S.status.profile_name||"",photo:""}};
+  }
+}
+const folders=()=>S.vault.folders;
+const entries=()=>S.vault.entries;
+const folderById=id=>folders().find(f=>f.id===id)||null;
+const entryById=id=>entries().find(e=>e.id===id)||null;
+function folderPath(id){
+  const path=[];let cur=folderById(id);let guard=0;
+  while(cur&&guard++<50){path.unshift(cur);cur=cur.parent_id?folderById(cur.parent_id):null;}
+  return path;
+}
+function folderPathText(id){return folderPath(id).map(f=>f.name).join(" / ");}
+function subFolders(id){return folders().filter(f=>(f.parent_id||null)===(id||null))
+  .sort((a,b)=>a.name.localeCompare(b.name,"id"));}
+function entriesIn(id){return entries().filter(e=>(e.folder_id||null)===(id||null))
+  .sort((a,b)=>(b.favorite-a.favorite)||a.name.localeCompare(b.name,"id"));}
+function countInFolder(id){
+  let n=entries().filter(e=>e.folder_id===id).length;
+  subFolders(id).forEach(f=>{n+=countInFolder(f.id);});
+  return n;
+}
+function profileName(){return (S.vault.profile&&S.vault.profile.name)||S.status.profile_name||"Profil";}
+function profileInputValue(){return (S.vault.profile&&S.vault.profile.name)||S.status.profile_name||"";}
+function avatarHtml(cls){
+  const p=S.vault.profile||{};
+  if(p.photo)return `<div class="avatar ${cls||""}"><img src="${esc(p.photo)}" alt="Foto profil"></div>`;
+  return `<div class="avatar ${cls||""}">${esc(profileInputValue()?initialOf(profileName()):"K")}</div>`;
+}
+function requireVault(actionLabel){
+  if(S.status.exists&&S.status.unlocked)return true;
+  toast("Buat password utama dulu di Pengaturan sebelum "+(actionLabel||"menambah data")+".",true);
+  S.tab="settings";S.view="app";render();
+  setTimeout(()=>{const el=$("#createMasterCard");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},60);
+  return false;
+}
+/* ================= render utama ================= */
+let _lastScreen="";
+function render(){
+  const app=$("#app");
+  const screen=S.view+"/"+S.tab+"/"+(S.currentFolder||"");
+  const screenChanged=screen!==_lastScreen;_lastScreen=screen;
+  const oldScroll=app.querySelector(".scroll");
+  const keepScroll=(!screenChanged&&oldScroll)?oldScroll.scrollTop:0;
+  if(S.view==="loading"){
+    app.innerHTML=`<div class="scroll noNav center"><div class="spin"></div><p class="sub">Membuka KeyNest…</p></div>`;
+  }else if(S.view==="welcome")app.innerHTML=viewWelcome();
+  else if(S.view==="unlock")app.innerHTML=viewUnlock();
+  else if(S.view==="recovery")app.innerHTML=viewRecovery();
+  else app.innerHTML=viewApp();
+  const sc=app.querySelector(".scroll");
+  if(sc)sc.scrollTop=screenChanged?0:keepScroll;
+  if(screenChanged)window.scrollTo(0,0);
+  renderSheet();
+  armAutoLock();
+}
+function viewWelcome(){
+  return `<div class="scroll noNav">
+    <div class="hero">
+      <div class="heroMark">${I.logo}</div>
+      <h1 class="big">Selamat datang di<br>KeyNest</h1>
+      <p class="sub mt14">Semua password kamu tersimpan rapi dan terenkripsi
+      di perangkat ini saja. Tidak ada server, tidak ada yang mengintip.</p>
+    </div>
+    <div class="card mt20">
+      <div class="feat"><div class="fi" style="background:linear-gradient(135deg,#7c3aed,#d946ef)">${I.key}</div>
+        <div><b>Satu password utama</b><p>Cukup ingat satu password utama untuk membuka semua password lain.</p></div></div>
+      <div class="feat"><div class="fi" style="background:linear-gradient(135deg,#2563eb,#0891b2)">${I.shield}</div>
+        <div><b>Terenkripsi di perangkat</b><p>Data dikunci dengan enkripsi kuat dan tidak pernah dikirim ke mana pun.</p></div></div>
+      <div class="feat"><div class="fi" style="background:linear-gradient(135deg,#db2777,#f59e0b)">${I.folder}</div>
+        <div><b>Rapi dengan folder</b><p>Kelompokkan akun dalam folder, bahkan folder di dalam folder.</p></div></div>
+    </div>
+    <div class="stack mt20">
+      <button class="btn btnPrimary" data-action="goto-create">Buat Password Utama</button>
+      <button class="btn btnSoft" data-action="browse-only">Lihat-lihat dulu</button>
+      <p class="hint center">Belum ada password yang perlu dimasukkan sekarang.
+      Kamu akan membuat password utama di halaman Pengaturan.</p>
+    </div>
+  </div>`;
+}
+function pwField(id,label,ph,autocomplete){
+  return `<div class="field"><label for="${id}">${esc(label)}</label>
+    <div class="inputWrap">
+      <input class="input" id="${id}" type="password" placeholder="${esc(ph||"")}"
+        autocomplete="${esc(autocomplete||"off")}" autocapitalize="none" spellcheck="false">
+      <button type="button" class="eyeBtn" data-action="toggle-eye" data-target="${id}"
+        aria-label="Tampil atau sembunyikan password">${I.eye}</button>
+    </div></div>`;
+}
+function viewUnlock(){
+  const name=S.status.profile_name;
+  return `<div class="scroll noNav">
+    <div class="hero">
+      <div class="heroMark">${I.logo}</div>
+      <h1 class="big">KeyNest terkunci</h1>
+      <p class="sub mt14">${name?`Halo, <b>${esc(name)}</b>. `:""}Masukkan password utama
+      untuk membuka KeyNest kamu.</p>
+    </div>
+    <div class="card mt20" style="padding:20px">
+      ${pwField("unlockPw","Password utama","Masukkan password utama","current-password")}
+      <button class="btn btnPrimary" data-action="do-unlock" ${S.busy?"disabled":""}>${I.lock} Buka KeyNest</button>
+      <div class="center"><button class="linkBtn" data-action="open-forgot">Lupa password?</button></div>
+    </div>
+    <p class="hint center mt14">Password utama tidak pernah dikirim ke server.
+    Pemeriksaan dilakukan sepenuhnya di perangkat ini.</p>
+  </div>`;
+}
+function viewRecovery(){
+  return `<div class="scroll noNav">
+    <div class="hero" style="padding-top:22px">
+      <div class="heroMark">${I.logo}</div>
+      <h1 class="big">Simpan recovery code ini</h1>
+      <p class="sub mt14">Kode-kode ini adalah kunci cadangan kalau kamu lupa password utama.</p>
+    </div>
+    <div class="alertBox mt14"><span class="alertIco">${I.alert}</span> <b>JANGAN berikan recovery code ini kepada siapa pun!</b><br>
+      Tidak ada petugas KeyNest yang akan memintanya. Siapa pun yang punya kode ini
+      bisa membuka KeyNest kamu. Tulis di kertas dan simpan di tempat aman,
+      terpisah dari HP/komputer ini.</div>
+    <div class="codeList">
+      ${S.recoveryCodes.map((c,i)=>`<div class="codeItem"><span class="no">${i+1}</span><code>${esc(c)}</code></div>`).join("")}
+    </div>
+    <button class="btn btnSoft" data-action="download-pdf">${I.download} Unduh PDF Recovery Code</button>
+    <label class="checkRow mt14">
+      <input type="checkbox" id="savedCheck" ${S.recoverySaved?"checked":""}>
+      <span>Saya sudah menyimpan kelima recovery code di tempat yang aman.</span>
+    </label>
+    <button class="btn btnPrimary" id="recoveryContinue" data-action="recovery-done" ${S.recoverySaved?"":"disabled"}>Lanjut ke KeyNest</button>
+  </div>`;
+}
+
+/* ---------- kerangka aplikasi ---------- */
+function viewApp(){
+  const titles={home:"Password",analysis:"Analisis",search:"Cari",settings:"Pengaturan"};
+  const subs={
+    home:S.browseOnly?"Mode lihat-lihat — buat password utama untuk mulai menyimpan":
+      `${entries().length} password tersimpan dengan aman`,
+    analysis:"Seberapa aman password kamu?",
+    search:"Temukan password dengan cepat",
+    settings:"Profil, keamanan, dan tentang aplikasi"
+  };
+  let body="";
+  if(S.tab==="home")body=tabHome();
+  else if(S.tab==="analysis")body=tabAnalysis();
+  else if(S.tab==="search")body=tabSearch();
+  else body=tabSettings();
+  const nav=[["home","Beranda",I.home],["analysis","Analisis",I.shield],
+             ["search","Cari",I.search],["settings","Pengaturan",I.gear]];
+  return `
+    <div class="topBar">
+      <div style="flex:1;min-width:0">
+        <h1>${esc(titles[S.tab])}</h1>
+        <div class="sub">${esc(subs[S.tab])}</div>
+      </div>
+      ${S.tab==="home"?`<button class="iconBtn" data-action="add-entry" aria-label="Tambah password">${I.plus}</button>`:""}
+      <button data-action="goto-settings" aria-label="Profil dan pengaturan">${avatarHtml("")}</button>
+    </div>
+    <div class="scroll">${body}</div>
+    <nav id="bottomNav" aria-label="Navigasi utama">
+      ${nav.map(([k,l,ic])=>`<button class="navBtn ${S.tab===k?"on":""}" data-action="tab" data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${ic}<span>${l}</span></button>`).join("")}
+    </nav>`;
+}
+function entryRow(e,showFolder){
+  const sub=[e.username||"",showFolder&&e.folder_id?folderPathText(e.folder_id):""].filter(Boolean).join(" · ");
+  return `<div class="row" role="button" tabindex="0" data-action="open-entry" data-id="${esc(e.id)}">
+    ${logoHtml(e)}
+    <div class="rowMain">
+      <div class="rowTitle">${esc(e.name)} ${e.favorite?'<span class="favStar">'+I.starFill+'</span>':""}</div>
+      <div class="rowSub">${esc(sub||"Ketuk untuk melihat detail")}</div>
+    </div>
+    <button class="miniBtn" data-action="copy-entry-pw" data-id="${esc(e.id)}"
+      aria-label="Salin password ${esc(e.name)}">${I.copy}</button>
+    <span class="chev">${I.chev}</span>
+  </div>`;
+}
+function folderRow(f){
+  const n=countInFolder(f.id),subs=subFolders(f.id).length;
+  const parts=[n+" password"];if(subs)parts.push(subs+" folder di dalam");
+  return `<div class="row" role="button" tabindex="0" data-action="open-folder" data-id="${esc(f.id)}">
+    <div class="logo folder">${I.folder}</div>
+    <div class="rowMain"><div class="rowTitle">${esc(f.name)}</div>
+    <div class="rowSub">${esc(parts.join(" · "))}</div></div>
+    <button class="miniBtn" data-action="folder-menu" data-id="${esc(f.id)}"
+      aria-label="Pilihan folder ${esc(f.name)}">${I.dots}</button>
+    <span class="chev">${I.chev}</span>
+  </div>`;
+}
+function tabHome(){
+  const cur=S.folderId;
+  const path=folderPath(cur);
+  const subs=subFolders(cur),ents=entriesIn(cur);
+  const favs=entries().filter(e=>e.favorite)
+    .sort((a,b)=>a.name.localeCompare(b.name,"id"));
+  let h="";
+  if(S.browseOnly&&!S.status.exists){
+    h+=`<div class="warnBox mt14"><span>${I.alert}</span><div>
+      Kamu sedang <b>lihat-lihat dulu</b>. Untuk mulai menyimpan password,
+      buat password utama di Pengaturan.
+      <div><button class="linkBtn" data-action="goto-create" style="padding-left:0">Buat Password Utama</button></div>
+      </div></div>`;
+  }
+  if(cur){
+    h+=`<div class="crumbs">
+      <button data-action="open-folder" data-id="">Beranda</button>
+      ${path.map((f,i)=>`<span class="crumbChev">${I.chev}</span><button class="${i===path.length-1?"cur":""}"
+        data-action="open-folder" data-id="${esc(f.id)}">${esc(f.name)}</button>`).join("")}
+    </div>`;
+  }else if(favs.length){
+    h+=`<div class="sectionTitle"><span class="titleIco">${I.starFill} Prioritas</span></div>
+      <div class="card listCard">${favs.map(e=>entryRow(e,true)).join("")}</div>`;
+  }
+  h+=`<div class="sectionTitle"><span>${cur?"Folder di dalam sini":"Folder"}</span>
+    <button class="linkBtn" data-action="add-folder"><span class="linkIco">${I.plus}</span>Buat folder</button></div>`;
+  h+=subs.length
+    ?`<div class="card listCard">${subs.map(folderRow).join("")}</div>`
+    :`<div class="card empty"><div class="bigIco folderIco">${I.folder}</div>
+      ${cur?"Belum ada folder di dalam folder ini.":"Belum ada folder. Buat folder untuk mengelompokkan akun berdasarkan kebutuhanmu."}
+      <div class="mt14"><button class="btn btnSoft" data-action="add-folder">Buat Folder</button></div></div>`;
+  h+=`<div class="sectionTitle"><span>${cur?"Password di folder ini":"Password"}</span>
+    <button class="linkBtn" data-action="add-entry"><span class="linkIco">${I.plus}</span>Tambah</button></div>`;
+  h+=ents.length
+    ?`<div class="card listCard">${ents.map(e=>entryRow(e,false)).join("")}</div>`
+    :`<div class="card empty"><div class="bigIco keyIco">${I.key}</div>
+      ${cur?"Belum ada password di folder ini.":"Belum ada password tersimpan."}
+      <div class="mt14"><button class="btn btnPrimary" data-action="add-entry">Tambah Password</button></div></div>`;
+  h+=`<p class="hint center mt20">Ketuk ikon salin untuk menyalin password sekali ketuk.<br>
+    Clipboard dibersihkan otomatis setelah 30 detik.</p>`;
+  return h;
+}
+
+/* ---------- analisis ---------- */
+function analyze(){
+  const list=entries();
+  const counts={};list.forEach(e=>{if(e.password)counts[e.password]=(counts[e.password]||0)+1;});
+  const issues=[];let strong=0,weak=0,risk=0;
+  list.forEach(e=>{
+    const reused=!!e.password&&counts[e.password]>1;
+    const cls=classify(e.password,reused);
+    if(cls==="strong")strong++;else if(cls==="weak")weak++;else risk++;
+    if(reused)issues.push({e,kind:"risk",title:`Password “${e.name}” dipakai ulang`,
+      desc:"Password yang sama dipakai di akun lain. Kalau satu bocor, akun lain ikut terancam. Ganti dengan password yang berbeda."});
+    else if(cls==="risk")issues.push({e,kind:"risk",title:`Password “${e.name}” sangat lemah`,
+      desc:"Terlalu pendek sehingga mudah ditebak. Buat minimal 12 karakter, lebih baik pakai generator."});
+    else if(cls==="weak")issues.push({e,kind:"weak",title:`Password “${e.name}” masih lemah`,
+      desc:"Tambahkan panjang serta campuran huruf besar, angka, dan simbol agar lebih kuat."});
+    if(!e.url)issues.push({e,kind:"info",title:`“${e.name}” belum punya alamat situs (URL)`,
+      desc:"Tambahkan URL supaya kamu yakin password ini untuk situs yang benar, bukan situs palsu."});
+    const t=parseTime(e.updated);
+    if(t&&Date.now()-t>180*DAY)issues.push({e,kind:"info",title:`Password “${e.name}” sudah lama tidak diganti`,
+      desc:`Terakhir diganti ${fmtDate(e.updated)} (lebih dari 180 hari lalu). Pertimbangkan menggantinya.`});
+  });
+  const total=list.length;
+  const pct=total?Math.round(strong/total*100):0;
+  return{total,strong,weak,risk,pct,issues};
+}
+function tabAnalysis(){
+  const a=analyze();
+  const R=76,C=2*Math.PI*R,off=C*(1-a.pct/100);
+  const ringColor=a.total===0?"#94a3b8":a.pct>=80?"#059669":a.pct>=50?"#d97706":"#dc2626";
+  const verdict=a.total===0?"Belum ada password untuk dianalisis. Tambahkan password pertamamu, lalu kembali ke sini."
+    :a.pct>=80?"Bagus sekali! Sebagian besar password kamu sudah kuat. Pertahankan ya."
+    :a.pct>=50?"Sudah cukup baik, tapi masih ada yang perlu diperbaiki di bawah ini."
+    :"Perlu perhatian. Banyak password yang lemah atau dipakai ulang. Perbaiki satu per satu, mulai dari yang berisiko.";
+  let h=`<div class="card ringWrap mt14">
+    <div class="ring">
+      <svg width="176" height="176" viewBox="0 0 176 176">
+        <circle cx="88" cy="88" r="${R}" fill="none" stroke="rgba(196,181,253,.45)" stroke-width="15"/>
+        <circle cx="88" cy="88" r="${R}" fill="none" stroke="${ringColor}" stroke-width="15"
+          stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+      </svg>
+      <div class="center"><div class="pct">${a.total?a.pct+"%":"—"}</div><div class="lbl">${a.total?"password aman":"belum ada data"}</div></div>
+    </div>
+    <p class="sub mt14">${esc(verdict)}</p>
+  </div>
+  <div class="statGrid">
+    <div class="card stat"><div class="n" style="color:var(--good)">${a.strong}</div><div class="l"><span class="statIco goodIco">${I.shield}</span>Kuat</div></div>
+    <div class="card stat"><div class="n" style="color:var(--warn)">${a.weak}</div><div class="l"><span class="statIco warnIco">${I.alert}</span>Lemah</div></div>
+    <div class="card stat"><div class="n" style="color:var(--bad)">${a.risk}</div><div class="l"><span class="statIco badIco">${I.alert}</span>Berisiko</div></div>
+  </div>`;
+  h+=`<div class="sectionTitle">Yang perlu diperbaiki (${a.issues.length})</div>`;
+  if(!a.issues.length){
+    h+=a.total===0
+      ?`<div class="card empty"><div class="bigIco lockIco">${I.lock}</div>
+        Analisis akan muncul setelah kamu menambahkan password pertama.</div>`
+      :`<div class="card empty"><div class="bigIco okIco">${I.checkCircle}</div>
+        Tidak ada masalah ditemukan. Semua password kuat, tidak dipakai ulang,
+        punya URL, dan belum kedaluwarsa.</div>`;
+  }else{
+    const style={
+      risk:["rgba(254,226,226,.95)","#dc2626",I.alert],
+      weak:["rgba(254,243,199,.95)","#d97706",I.alert],
+      info:["rgba(219,234,254,.95)","#2563eb",I.info]};
+    h+=`<div class="card listCard">${a.issues.map(it=>{
+      const st=style[it.kind];
+      return `<button class="issue" data-action="open-entry" data-id="${esc(it.e.id)}">
+        <span class="dot" style="background:${st[0]};color:${st[1]}">${st[2]}</span>
+        <span><b>${esc(it.title)}</b><p>${esc(it.desc)}</p></span>
+      </button>`;}).join("")}</div>`;
+  }
+  h+=`<div class="card mt20" style="padding:18px">
+    <b>Cara membaca halaman ini</b>
+    <p class="sub mt14"><b style="color:var(--good)">Kuat</b> = panjang (12+ karakter) dan beragam.
+    <b style="color:var(--warn)">Lemah</b> = masih pendek atau kurang beragam.
+    <b style="color:var(--bad)">Berisiko</b> = sangat pendek atau dipakai ulang di akun lain.
+    Ketuk masalah untuk membuka akunnya dan memperbaikinya.</p></div>`;
+  return h;
+}
+
+/* ---------- cari ---------- */
+function tabSearch(){
+  const q=S.query.trim().toLowerCase();
+  let results=[];
+  if(q){
+    results=entries().filter(e=>{
+      const hay=[e.name,e.username,e.url,e.folder_id?folderPathText(e.folder_id):""]
+        .join(" ").toLowerCase();
+      return hay.includes(q);
+    }).sort((a,b)=>a.name.localeCompare(b.name,"id"));
+  }
+  return `<div class="searchBox">${I.search}
+      <input class="input" id="searchInput" type="search" placeholder="Cari nama, username, situs, atau folder…"
+        value="${esc(S.query)}" autocomplete="off" autocapitalize="none">
+    </div>
+    ${!q?`<div class="card empty mt20"><div class="bigIco searchIco">${I.search}</div>
+        Ketik nama akun, username, situs, atau folder untuk mencari di semua folder sekaligus.</div>`
+      :results.length
+        ?`<div class="sectionTitle">Hasil (${results.length})</div>
+          <div class="card listCard">${results.map(e=>entryRow(e,true)).join("")}</div>`
+        :`<div class="card empty mt20"><div class="bigIco searchIco">${I.eyeOff}</div>
+          Tidak ada yang cocok dengan “${esc(S.query)}”.<br>Coba kata yang lebih pendek.</div>`}`;
+}
+/* ---------- pengaturan ---------- */
+function menuRow(action,icon,bg,title,sub,extra){
+  return `<button class="menuRow" data-action="${action}" ${extra||""}>
+    <span class="mi" style="background:${bg}">${icon}</span>
+    <span class="mt"><b>${esc(title)}</b><span>${esc(sub)}</span></span>
+    <span class="chev">${I.chev}</span></button>`;
+}
+function expandRow(key,icon,bg,title,sub,bodyHtml){
+  const open=!!S.expanded[key];
+  return `<div class="expand ${open?"open":""}">
+    <button class="expandBtn" data-action="toggle-expand" data-key="${key}" aria-expanded="${open}">
+      <span class="mi" style="background:${bg}">${icon}</span>
+      <span class="mt"><b>${esc(title)}</b><span>${esc(sub)}</span></span>
+      <span class="chev">${I.chev}</span></button>
+    <div class="expandBody"><div class="prose">${bodyHtml}</div></div>
+  </div>`;
+}
+function expandInline(key,title,bodyHtml){
+  const open=!!S.expanded[key];
+  return `<div class="expand expandInline ${open?"open":""}">
+    <button class="expandBtn" data-action="toggle-expand" data-key="${key}" aria-expanded="${open}">
+      <span class="mt"><b>${esc(title)}</b></span>
+      <span class="chev">${I.chev}</span></button>
+    <div class="expandBody"><div class="prose">${bodyHtml}</div></div>
+  </div>`;
+}
+function themePicker(){
+  return `<div class="sectionTitle"><span>Tema</span></div>
+  <div class="card themeCard">
+    <div class="cardHead"><span class="mi" style="background:linear-gradient(135deg,var(--violet),var(--magenta))">${I.eye}</span>
+      <div><h3>Background aplikasi</h3><p>Ketuk tema, background langsung berubah.</p></div></div>
+    <div class="themeGrid" role="group" aria-label="Pilihan tema background">
+      ${THEMES.map(([key,label,grad])=>`<button class="themeBtn ${S.theme===key?"on":""}"
+        data-action="set-theme" data-theme="${key}" aria-pressed="${S.theme===key}">
+        <span class="swatch" style="background:${grad}">${S.theme===key?I.check:""}</span>
+        <span class="themeName">${esc(label)}</span></button>`).join("")}
+    </div>
+  </div>`;
+}
+function tabSettings(){
+  const exists=S.status.exists;
+  let h=`<div class="settingsStack"><div class="card profileCard">
+    <div class="profileHead">${avatarHtml("")}
+      <div class="profileMeta"><h2>${esc(profileName())}</h2>
+      <p>${exists?"KeyNest terenkripsi di perangkat ini":"KeyNest belum dibuat"}</p></div>
+    </div>
+    <div class="profileForm">
+      <div class="field" style="margin-bottom:0">
+        <label for="profileNameInput">Nama profil</label>
+        <input class="input" id="profileNameInput" value="${esc(profileInputValue())}" maxlength="60" autocomplete="name" placeholder="Nama kamu">
+      </div>
+      <div class="profileActions">
+        <button class="btn btnSoft" data-action="change-photo">${I.camera} ${S.vault.profile.photo?"Ganti foto":"Tambah foto"}</button>
+        <button class="btn btnPrimary" data-action="save-profile">${I.check} Simpan Profil</button>
+      </div>
+      ${S.vault.profile.photo?`<button class="btn btnDanger profileRemove" data-action="remove-photo">${I.trash} Hapus foto profil</button>`:""}
+    </div>
+  </div>`;
+
+  h+=themePicker();
+
+  if(!exists){
+    h+=`<div class="card createCard" id="createMasterCard">
+      <div class="cardHead"><span class="mi" style="background:linear-gradient(135deg,var(--violet),var(--magenta))">${I.lock}</span>
+        <div><h2>Buat Password Utama</h2><p>Satu kunci untuk membuka seluruh brankas.</p></div></div>
+      ${expandInline("create-guide","Keterangan lengkap: cara membuat password kuat",`
+        <p>Password utama adalah <b>satu-satunya kunci</b> brankas kamu.
+        Buat yang <b>panjang</b> dan mudah kamu ingat, tapi sulit ditebak orang lain —
+        misalnya gabungan beberapa kata ditambah angka dan simbol.</p>
+        <p>Jangan memakai tanggal lahir, nama, atau password yang sama dengan akun lain.
+        Semakin panjang, semakin aman.</p>`)}
+      <div class="mt14">
+        ${pwField("cmPw","Password utama","Minimal 8 karakter, lebih panjang lebih baik","new-password")}
+        <div class="meter"><i id="cmMeter"></i></div>
+        <div class="meterTxt" id="cmMeterTxt">Kekuatan password akan dinilai di sini.</div>
+        <div style="height:14px"></div>
+        ${pwField("cmPw2","Ulangi password utama","Ketik sekali lagi yang sama persis","new-password")}
+      </div>
+      <h3 style="font-size:16px;margin:8px 0 4px">Pertanyaan pemulihan</h3>
+      <p class="sub">Cadangan bila lupa password utama. Ingat persis jawabannya.</p>
+      ${expandInline("create-questions","Keterangan lengkap: peringatan pertanyaan",`
+        <p>Kalau lupa password utama, brankas bisa dibuka dengan menjawab
+        <b>3 pertanyaan</b> ini. Jawab dengan jujur dan ingat persis tulisannya.</p>
+        <p><b>Hati-hati:</b> jawaban seperti hobi, makanan kesukaan, dan umur
+        <b>mudah ditebak</b> orang yang mengenalmu atau melihat media sosialmu.
+        Karena itu recovery code tetap cara pemulihan yang paling aman —
+        simpan baik-baik dan jangan berikan ke siapa pun.</p>`)}
+      <div class="questionGrid">
+        <div class="field"><label for="cmQ1">Apa hobi kamu?</label>
+          <input class="input" id="cmQ1" autocomplete="off" placeholder="Jawaban kamu"></div>
+        <div class="field"><label for="cmQ2">Makanan kesukaan?</label>
+          <input class="input" id="cmQ2" autocomplete="off" placeholder="Jawaban kamu"></div>
+        <div class="field"><label for="cmQ3">Umur sekarang berapa?</label>
+          <input class="input" id="cmQ3" inputmode="numeric" autocomplete="off" placeholder="Umur kamu"></div>
+      </div>
+      <button class="btn btnPrimary" data-action="do-create" ${S.busy?"disabled":""}>Buat KeyNest Saya</button>
+      <p class="hint center">Setelah ini kamu menerima 5 recovery code.</p>
+    </div>`;
+  }else{
+    h+=`<div class="sectionTitle"><span>Keamanan</span></div><div class="card listCard">
+      ${menuRow("open-change-pw",I.key,"linear-gradient(135deg,var(--violet),var(--magenta))",
+        "Ganti Password Utama","Perlu password lama")}
+      ${menuRow("lock-now",I.lock,"linear-gradient(135deg,var(--blue),var(--violet2))",
+        "Kunci Sekarang","Buka lagi dengan password utama")}
+    </div>
+    <div class="card securityCard">
+      <div class="cardHead"><span class="mi" style="background:linear-gradient(135deg,var(--blue),var(--violet2))">${I.clock}</span>
+        <div><h3>Kunci otomatis</h3><p>Mengunci sendiri bila tidak dipakai.</p></div></div>
+      <div class="seg autolockSeg" role="group" aria-label="Kunci otomatis">
+        ${[[1,"1 menit"],[5,"5 menit"],[15,"15 menit"],[0,"Tidak"]].map(([v,l])=>
+          `<button data-action="autolock" data-min="${v}" class="${S.autoLockMin===v?"on":""}">${l}</button>`).join("")}
+      </div>
+    </div>`;
+  }
+
+  h+=`<div class="sectionTitle"><span>Informasi</span></div><div class="card listCard">
+    ${expandRow("privacy",I.doc,"linear-gradient(135deg,#059669,#65a30d)",
+      "Kebijakan Privasi","Ketuk untuk keterangan lengkap",privacyHtml())}
+    ${expandRow("security",I.shield,"linear-gradient(135deg,#db2777,#f59e0b)",
+      "Keamanan & Peringatan","Ketuk untuk keterangan lengkap",securityHtml())}
+    ${expandRow("about",I.info,"linear-gradient(135deg,var(--violet2),var(--blue))",
+      "Tentang KeyNest","Versi 1.1.1 · ketuk untuk keterangan lengkap",aboutHtml())}
+  </div>
+  <p class="versionLine">KeyNest versi 1.1.1</p></div>`;
+  return h;
+}
+/* ================= sheet ================= */
+function openSheet(sheet){S.sheet=sheet;renderSheet();}
+function closeSheet(){S.sheet=null;S.detailShowPw=false;renderSheet();}
+function sheetShell(title,inner){
+  return `<div class="sheetBg" data-action="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-label="${esc(title)}">
+    <div class="grab"></div>
+    <div class="sheetHead"><h2>${esc(title)}</h2>
+      <button class="iconBtn" data-action="close-sheet" aria-label="Tutup">${I.x}</button></div>
+    ${inner}
+  </div>`;
+}
+function renderSheet(){
+  const w=$("#sheetWrap");
+  const oldSheet=w.querySelector(".sheet");
+  const keepScroll=(oldSheet&&S.sheet&&w.dataset.type===S.sheet.type)?oldSheet.scrollTop:0;
+  if(!S.sheet){w.className="";w.innerHTML="";return;}
+  const t=S.sheet.type;
+  let html="";
+  if(t==="detail")html=sheetDetail(S.sheet.id);
+  else if(t==="entry-form")html=sheetEntryForm();
+  else if(t==="folder-form")html=sheetFolderForm();
+  else if(t==="folder-menu")html=sheetFolderMenu(S.sheet.id);
+  else if(t==="confirm")html=sheetConfirm();
+  else if(t==="forgot")html=sheetForgot();
+  else if(t==="change-pw")html=sheetChangePw();
+  else if(t==="privacy")html=sheetShell("Kebijakan Privasi",`<div class="prose">${privacyHtml()}</div>`);
+  else if(t==="security-info")html=sheetShell("Keamanan & Peringatan",`<div class="prose">${securityHtml()}</div>`);
+  else if(t==="about")html=sheetShell("Tentang KeyNest",aboutHtml());
+  w.innerHTML=html;w.className="on";w.dataset.type=S.sheet.type;
+  if(keepScroll){const ns=w.querySelector(".sheet");if(ns)ns.scrollTop=keepScroll;}
+  const si=$("#sheetFirstInput");if(si&&window.innerWidth>560)si.focus();
+}
+function sheetDetail(id){
+  const e=entryById(id);
+  if(!e)return sheetShell("Detail",`<div class="empty">Data tidak ditemukan.</div>`);
+  const reused=entries().filter(x=>x.password&&x.password===e.password).length>1;
+  const cls=classify(e.password,reused);
+  const chip=cls==="strong"?'<span class="chip chipGood">'+I.shield+'Password kuat</span>'
+    :cls==="weak"?'<span class="chip chipWarn">'+I.alert+'Password lemah</span>'
+    :'<span class="chip chipBad">'+I.alert+'Password berisiko</span>';
+  const pwShown=S.detailShowPw?e.password:"*".repeat(Math.min(16,Math.max(8,(e.password||"").length)));
+  return sheetShell("Detail Password",`
+    <div class="center">${logoHtml(e,"big")}
+      <h2 style="font-size:25px;margin-top:14px;overflow-wrap:anywhere">${esc(e.name)}</h2>
+      <div class="mt14">${chip} ${e.favorite?'<span class="chip chipWarn">'+I.starFill+'Prioritas</span>':""}</div>
+    </div>
+    <div class="card mt20">
+      ${e.username?`<div class="kv"><div class="k">Username / Email</div>
+        <div class="vRow"><div class="v">${esc(e.username)}</div>
+        <button class="miniBtn" data-action="copy-text" data-copy="${esc(e.username)}" data-label="Username tersalin" aria-label="Salin username">${I.copy}</button></div></div>`:""}
+      <div class="kv"><div class="k">Password</div>
+        <div class="vRow"><div class="v mono">${esc(pwShown)}</div>
+        <button class="miniBtn" data-action="detail-toggle-pw" aria-label="Tampil atau sembunyikan password">${S.detailShowPw?I.eyeOff:I.eye}</button>
+        <button class="miniBtn" data-action="copy-entry-pw" data-id="${esc(e.id)}" aria-label="Salin password">${I.copy}</button></div>
+        <p class="hint">Menyalin password akan membersihkan clipboard otomatis setelah 30 detik.</p></div>
+      ${e.url?`<div class="kv"><div class="k">Alamat situs (URL)</div>
+        <div class="vRow"><div class="v">${esc(e.url)}</div>
+        <button class="miniBtn" data-action="copy-text" data-copy="${esc(e.url)}" data-label="URL tersalin" aria-label="Salin URL">${I.copy}</button></div></div>`:""}
+      ${e.folder_id?`<div class="kv"><div class="k">Folder</div><div class="v">${esc(folderPathText(e.folder_id))}</div></div>`:""}
+      ${e.notes?`<div class="kv"><div class="k">Catatan</div><div class="v">${esc(e.notes)}</div></div>`:""}
+      <div class="kv"><div class="k">Terakhir diubah</div><div class="v">${esc(fmtDate(e.updated))}</div></div>
+    </div>
+    <div class="stack mt20">
+      <button class="btn btnSoft" data-action="toggle-favorite" data-id="${esc(e.id)}">
+        ${e.favorite?I.starFill+" Hapus dari Prioritas":I.star+" Jadikan Prioritas"}</button>
+      <button class="btn btnPrimary" data-action="edit-entry" data-id="${esc(e.id)}">${I.edit} Edit</button>
+      <button class="btn btnDanger" data-action="ask-delete-entry" data-id="${esc(e.id)}">${I.trash} Hapus Password Ini</button>
+    </div>`);
+}
+function folderOptions(selectedId,excludeId){
+  let opts=`<option value="" ${!selectedId?"selected":""}>Tanpa folder (di Beranda)</option>`;
+  const walk=(parentId,depth)=>{
+    subFolders(parentId).forEach(f=>{
+      if(f.id===excludeId)return;
+      opts+=`<option value="${esc(f.id)}" ${f.id===selectedId?"selected":""}>${"— ".repeat(depth)}${esc(f.name)}</option>`;
+      walk(f.id,depth+1);
+    });
+  };
+  walk(null,0);
+  return opts;
+}
+function genToggle(key,label,desc){
+  return `<div class="switchRow"><div><div class="t">${esc(label)}</div>
+    <div class="d">${esc(desc)}</div></div>
+    <button type="button" class="switch ${S.gen[key]?"on":""}" data-action="gen-toggle" data-key="${key}"
+      aria-label="${esc(label)}" aria-pressed="${S.gen[key]}"></button></div>`;
+}
+function sheetEntryForm(){
+  const d=S.entryDraft;
+  const isNew=!d.id;
+  const st=pwStrength(d.password);
+  return sheetShell(isNew?"Tambah Password":"Edit Password",`
+    <div class="field"><label for="efName">Nama *</label>
+      <input class="input" id="efName" value="${esc(d.name)}" placeholder="Nama akun"
+        autocomplete="off" maxlength="80"></div>
+    <div class="field"><label for="efUser">Username / Email</label>
+      <input class="input" id="efUser" value="${esc(d.username)}" placeholder="nama@email.com"
+        autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div class="field"><label for="efPw">Password</label>
+      <div class="inputWrap">
+        <input class="input mono" id="efPw" type="${d.showPw?"text":"password"}" value="${esc(d.password)}"
+          placeholder="Password akun ini" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button type="button" class="eyeBtn" data-action="entry-toggle-pw" aria-label="Tampil atau sembunyikan password">
+          ${d.showPw?I.eyeOff:I.eye}</button>
+      </div>
+      <div class="meter"><i id="efMeter" style="width:${st.pct}%;background:${st.color}"></i></div>
+      <div class="meterTxt" id="efMeterTxt">${d.password?esc(st.label):"Ketik password atau buat dengan generator di bawah."}</div>
+    </div>
+    <div class="genBox">
+      <b class="genTitle">${I.dice} Generator password</b>
+      <p class="hint" style="margin:4px 0 6px">Buat password acak yang kuat, tanpa perlu memikirkannya sendiri.</p>
+      <div class="lenRow">
+        <input type="range" id="genLen" min="8" max="32" step="1" value="${S.gen.length}"
+          aria-label="Panjang password">
+        <span class="lenVal" id="genLenVal">${S.gen.length} huruf</span>
+      </div>
+      ${genToggle("numbers","Angka","2 3 4 5 6 7 8 9")}
+      ${genToggle("symbols","Simbol","! @ # $ % & *")}
+      ${genToggle("uppercase","Huruf besar","A B C D E")}
+      ${genToggle("lowercase","Huruf kecil","a b c d e")}
+      <button class="btn btnPrimary mt14" data-action="gen-make">${I.refresh} Buat Password Acak</button>
+    </div>
+    <div class="field"><label for="efUrl">Alamat situs (URL)</label>
+      <input class="input" id="efUrl" value="${esc(d.url)}" placeholder="https://alamat-situs.com"
+        inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <p class="hint">URL membantu memastikan password dipakai di situs yang benar.</p></div>
+    <div class="logoPrev">
+      ${logoHtml({name:d.name||"?"})}
+      <div style="flex:1;min-width:0">
+        <b>Ikon lokal</b>
+        <p class="hint">Huruf awal nama dibuat di perangkat. KeyNest offline penuh, tidak mengambil logo dari internet.</p>
+      </div>
+    </div>
+    <div class="field mt14"><label for="efFolder">Folder</label>
+      <select class="input" id="efFolder">${folderOptions(d.folder_id||"")}</select></div>
+    <div class="field"><label for="efNotes">Catatan</label>
+      <textarea class="input" id="efNotes" placeholder="Catatan tambahan (jangan tulis PIN di sini bila tidak perlu)">${esc(d.notes)}</textarea></div>
+    <div class="switchRow">
+      <div><div class="t titleIco">${I.starFill} Prioritas</div><div class="d">Tampil di bagian Prioritas di Beranda</div></div>
+      <button type="button" class="switch ${d.favorite?"on":""}" data-action="entry-toggle-fav"
+        aria-label="Prioritas" aria-pressed="${!!d.favorite}"></button>
+    </div>
+    <div class="stack mt14">
+      <button class="btn btnPrimary" data-action="save-entry" ${S.busy?"disabled":""}>${isNew?"Simpan Password":"Simpan Perubahan"}</button>
+      <button class="btn btnGhost" data-action="close-sheet">Batal</button>
+    </div>`);
+}
+function sheetFolderForm(){
+  const d=S.sheet.draft;
+  const isNew=!d.id;
+  return sheetShell(isNew?"Buat Folder":"Edit Folder",`
+    <div class="field"><label for="ffName">Nama folder *</label>
+      <input class="input" id="ffName" value="${esc(d.name)}" placeholder="Nama folder"
+        autocomplete="off" maxlength="60"></div>
+    <div class="field"><label for="ffParent">Di dalam folder</label>
+      <select class="input" id="ffParent">${folderOptions(d.parent_id||"",d.id||null)}</select>
+      <p class="hint">Pilih folder induk untuk membuat folder di dalam folder.</p></div>
+    <div class="stack mt14">
+      <button class="btn btnPrimary" data-action="save-folder" ${S.busy?"disabled":""}>${isNew?"Buat Folder":"Simpan Perubahan"}</button>
+      <button class="btn btnGhost" data-action="close-sheet">Batal</button>
+    </div>`);
+}
+function sheetFolderMenu(id){
+  const f=folderById(id);
+  if(!f)return sheetShell("Folder",`<div class="empty">Folder tidak ditemukan.</div>`);
+  return sheetShell(f.name,`
+    <p class="sub">${countInFolder(id)} password di dalam folder ini (termasuk folder di dalamnya).</p>
+    <div class="stack mt14">
+      <button class="btn btnSoft" data-action="open-folder" data-id="${esc(id)}">Buka Folder</button>
+      <button class="btn btnSoft" data-action="add-folder-in" data-id="${esc(id)}">+ Folder di Dalam Folder Ini</button>
+      <button class="btn btnSoft" data-action="edit-folder" data-id="${esc(id)}">${I.edit} Ganti Nama / Pindah</button>
+      <button class="btn btnDanger" data-action="ask-delete-folder" data-id="${esc(id)}">${I.trash} Hapus Folder</button>
+    </div>
+    <p class="hint mt14">Menghapus folder juga menghapus semua folder dan password di dalamnya.</p>`);
+}
+function sheetConfirm(){
+  const c=S.sheet;
+  return sheetShell(c.title,`
+    <div class="alertBox">${esc(c.message)}</div>
+    <div class="stack mt20">
+      <button class="btn btnDanger" data-action="do-confirm" ${S.busy?"disabled":""}>${esc(c.confirmLabel||"Ya, Hapus")}</button>
+      <button class="btn btnGhost" data-action="close-sheet">Batal, jangan hapus</button>
+    </div>`);
+}
+function sheetForgot(){
+  const mode=S.forgotMode;
+  return sheetShell("Lupa Password Utama?",`
+    <p class="sub">Tenang, ada dua cara membuka brankas. Pilih yang kamu punya:</p>
+    <div class="seg mt14">
+      <button data-action="forgot-mode" data-mode="code" class="${mode==="code"?"on":""}">Recovery code</button>
+      <button data-action="forgot-mode" data-mode="answers" class="${mode==="answers"?"on":""}">3 pertanyaan</button>
+    </div>
+    <div class="mt20">
+    ${mode==="code"?`
+      <div class="field"><label for="fgCode">Recovery code</label>
+        <input class="input mono" id="fgCode" placeholder="XXXX-XXXX-XXXX-XXX"
+          autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <p class="hint">Masukkan salah satu dari 5 kode yang kamu simpan saat membuat brankas.
+        Huruf besar/kecil dan tanda hubung tidak masalah.</p></div>
+      <button class="btn btnPrimary" data-action="do-unlock-recovery" ${S.busy?"disabled":""}>Buka dengan Recovery Code</button>`
+    :`
+      <div class="field"><label for="fgQ1">Apa hobi kamu?</label>
+        <input class="input" id="fgQ1" autocomplete="off"></div>
+      <div class="field"><label for="fgQ2">Makanan kesukaan?</label>
+        <input class="input" id="fgQ2" autocomplete="off"></div>
+      <div class="field"><label for="fgQ3">Umur sekarang berapa?</label>
+        <input class="input" id="fgQ3" inputmode="numeric" autocomplete="off">
+        <p class="hint">Jawab sama seperti saat membuat brankas — umur yang dulu, bukan umur sekarang.</p></div>
+      <button class="btn btnPrimary" data-action="do-unlock-answers" ${S.busy?"disabled":""}>Buka dengan Jawaban</button>`}
+    </div>
+    <div class="warnBox mt20"><span>${I.alert}</span><div>
+      Kalau password utama, recovery code, <b>dan</b> jawaban pertanyaan semuanya lupa,
+      data di dalam brankas <b>tidak bisa dikembalikan oleh siapa pun</b> —
+      termasuk pembuat aplikasi. Itu harga dari enkripsi yang benar-benar aman.</div></div>`);
+}
+function sheetChangePw(){
+  return sheetShell("Ganti Password Utama",`
+    <p class="sub">Setelah diganti, password lama tidak bisa dipakai lagi.
+    Recovery code dan jawaban pertanyaan tetap berlaku.</p>
+    <div class="mt14">
+      ${pwField("cpOld","Password utama lama","","current-password")}
+      ${pwField("cpNew","Password utama baru","Minimal 8 karakter","new-password")}
+      <div class="meter"><i id="cpMeter"></i></div>
+      <div class="meterTxt" id="cpMeterTxt">Kekuatan password baru akan dinilai di sini.</div>
+      <div style="height:14px"></div>
+      ${pwField("cpNew2","Ulangi password utama baru","","new-password")}
+    </div>
+    <button class="btn btnPrimary" data-action="do-change-pw" ${S.busy?"disabled":""}>Ganti Password Utama</button>`);
+}
+function privacyHtml(){
+  return `
+  <h3>Ringkasnya</h3>
+  <p>KeyNest menyimpan password kamu <b>hanya di perangkat ini</b>, dalam keadaan
+  terenkripsi. Tidak ada server, tidak ada akun online, tidak ada iklan,
+  dan tidak ada pelacakan.</p>
+  <h3>Apa yang disimpan?</h3>
+  <ul>
+    <li>Password, username, URL, catatan, dan folder yang kamu masukkan.</li>
+    <li>Nama profil dan foto profil (bila kamu menambahkannya).</li>
+    <li>Pengaturan aplikasi, misalnya waktu kunci otomatis.</li>
+  </ul>
+  <p>Semua itu berada di dalam brankas terenkripsi di perangkatmu.</p>
+  <h3>Apa yang dikirim keluar?</h3>
+  <p>Tidak ada. KeyNest <b>offline penuh</b> dan tidak memiliki izin internet.
+  Ikon akun dibuat lokal dari huruf awal nama, jadi tidak ada situs yang dihubungi.</p>
+  <h3>Siapa yang bisa membaca data saya?</h3>
+  <p>Hanya orang yang tahu password utama, recovery code, atau jawaban
+  pertanyaan pemulihanmu. Karena itu jangan pernah membagikannya ke siapa pun.</p>
+  <h3>Menghapus data</h3>
+  <p>Menghapus aplikasi beserta datanya akan menghapus brankas dari perangkat ini.
+  Pastikan kamu memang sudah tidak membutuhkannya, karena data yang terhapus
+  tidak bisa dikembalikan.</p>`;
+}
+function securityHtml(){
+  return `
+  <h3>Bagaimana brankas ini dikunci?</h3>
+  <p>Password utama kamu diolah dengan <b>Argon2id</b> — cara modern yang sengaja
+  dibuat lambat dan berat, supaya orang yang mencuri file brankasmu sangat sulit
+  menebak password dengan mencoba jutaan kombinasi.</p>
+  <p>Isi brankas lalu dienkripsi dengan <b>XChaCha20-Poly1305</b>, enkripsi kuat
+  yang juga mendeteksi bila data diubah orang lain. Semua proses ini terjadi
+  <b>lokal di perangkatmu</b>; tidak ada server yang menyimpan atau melihat datamu.</p>
+  <h3>Peringatan paling penting</h3>
+  <ul>
+    <li><b>Lupa semuanya = data hilang selamanya.</b> Bila password utama,
+    kelima recovery code, dan jawaban 3 pertanyaan semuanya lupa, tidak ada
+    siapa pun — termasuk pembuat aplikasi — yang bisa membuka brankasmu.</li>
+    <li><b>Jangan berikan recovery code ke siapa pun.</b> Tidak ada petugas,
+    admin, atau “tim keamanan” yang akan memintanya. Yang meminta pasti penipu.</li>
+    <li><b>Jawaban pertanyaan mudah ditebak.</b> Hobi, makanan kesukaan, dan umur
+    bisa diketahui dari media sosialmu. Anggap pertanyaan hanya cadangan terakhir;
+    recovery code di kertas adalah cadangan utama.</li>
+    <li><b>Password utama jangan dipakai di tempat lain.</b> Buat khusus untuk
+    KeyNest, panjang, dan hanya kamu yang tahu.</li>
+  </ul>
+  <h3>Kebiasaan aman sehari-hari</h3>
+  <ul>
+    <li>Setiap akun pakai password yang <b>berbeda</b>. Generator di aplikasi ini membantumu.</li>
+    <li>Aktifkan <b>kunci otomatis</b> dan kunci layar HP/komputermu.</li>
+    <li>Clipboard dibersihkan otomatis 30 detik setelah menyalin password,
+    tapi tetap jangan menempel password di tempat sembarangan.</li>
+    <li>KeyNest offline penuh: tidak ada izin internet dan tidak ada data yang dikirim keluar.</li>
+    <li>Halaman <b>Analisis</b> membantumu menemukan password lemah, dipakai ulang,
+    tanpa URL, atau yang sudah lama tidak diganti.</li>
+  </ul>
+  <h3>Batas perlindungan</h3>
+  <p>KeyNest melindungi data saat terkunci. Bila perangkatmu sudah dikuasai
+  virus atau orang lain saat brankas terbuka, tidak ada aplikasi yang bisa
+  menjamin keamanan. Jaga perangkatmu seperti menjaga dompetmu.</p>`;
+}
+function aboutHtml(){
+  return `<div class="center">
+    <div class="heroMark" style="width:84px;height:84px;border-radius:26px">${I.logo}</div>
+    <h2 style="font-size:24px">KeyNest</h2>
+    <p class="sub mt14">Pengelola password pribadi yang sederhana,<br>
+    terenkripsi, dan sepenuhnya milikmu.</p>
+    <div class="mt14"><span class="chip chipInfo">Versi 1.1.1</span></div>
+  </div>
+  <div class="card mt20">
+    <div class="kv"><div class="k">Enkripsi</div><div class="v">Argon2id + XChaCha20-Poly1305 (lokal)</div></div>
+    <div class="kv"><div class="k">Server</div><div class="v">Tidak ada — data hanya di perangkat ini</div></div>
+    <div class="kv"><div class="k">Versi</div><div class="v">1.1.1</div></div>
+  </div>
+  <p class="hint center mt14">Jaga password utama dan recovery code-mu baik-baik.
+  Keduanya adalah kunci satu-satunya ke brankas ini.</p>`;
+}
+/* ================= aksi ================= */
+function val(id){const el=document.getElementById(id);return el?el.value:"";}
+function preserveFormInputs(fn){
+  const ids=["profileNameInput","cmPw","cmPw2","cmQ1","cmQ2","cmQ3"];
+  const saved={};
+  ids.forEach(id=>{const el=document.getElementById(id);if(el)saved[id]=el.value;});
+  fn();
+  Object.entries(saved).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v;});
+}
+function readEntryDraftFromDom(){
+  const d=S.entryDraft;if(!d)return;
+  if(document.getElementById("efName")){
+    d.name=val("efName");d.username=val("efUser");d.password=val("efPw");
+    d.url=val("efUrl");d.notes=val("efNotes");d.folder_id=val("efFolder")||null;
+  }
+}
+async function enterApp(){
+  await refreshStatus();
+  S.browseOnly=false;
+  await loadVault();
+  S.view="app";S.tab="home";S.folderId=null;closeSheet();render();
+}
+async function doLock(auto){
+  try{await invoke("lock");}catch(e){}
+  await refreshStatus().catch(()=>{});
+  S.status.unlocked=false;
+  S.vault={folders:[],entries:[],profile:{name:S.status.profile_name||"",photo:""}};
+  S.sheet=null;S.detailShowPw=false;S.view="unlock";render();
+  toast(auto?"KeyNest terkunci otomatis demi keamanan.":"KeyNest terkunci. Sampai jumpa!");
+}
+async function busy(fn){
+  if(S.busy)return;S.busy=true;
+  try{await fn();}
+  catch(e){toast(errText(e),true);}
+  finally{S.busy=false;render();}
+}
+function downloadPdf(base64){
+  const bin=atob(base64);const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+  const a=document.createElement("a");a.href=url;a.download="KeyNest-Recovery-Code.pdf";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function shrinkPhoto(file){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      const max=256,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));
+      const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+      cv.getContext("2d").drawImage(img,0,0,w,h);
+      resolve(cv.toDataURL("image/jpeg",0.85));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Foto tidak bisa dibaca. Coba foto lain ya."));};
+    img.src=url;
+  });
+}
+
+const actions={
+  "tab":el=>{S.tab=el.dataset.tab;render();
+    if(S.tab==="search")setTimeout(()=>{const i=$("#searchInput");if(i&&window.innerWidth>560)i.focus();},40);},
+  "goto-settings":()=>{S.tab="settings";render();},
+  "toggle-expand":el=>{
+    const k=el.dataset.key;S.expanded[k]=!S.expanded[k];
+    preserveFormInputs(render);},
+  "set-theme":el=>{
+    S.theme=el.dataset.theme;
+    localStorage.setItem("keynest_theme",S.theme);
+    applyTheme();preserveFormInputs(render);
+    const t=THEMES.find(x=>x[0]===S.theme);
+    toast("Tema "+(t?t[1]:S.theme)+" aktif.");},
+  "goto-create":()=>{S.view="app";S.tab="settings";S.browseOnly=!S.status.exists;render();
+    setTimeout(()=>{const el=$("#createMasterCard");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},60);},
+  "browse-only":()=>{S.browseOnly=true;S.view="app";S.tab="home";loadVault().then(render);},
+  "close-sheet":()=>closeSheet(),
+  "toggle-eye":el=>{
+    const input=document.getElementById(el.dataset.target);if(!input)return;
+    input.type=input.type==="password"?"text":"password";
+    el.innerHTML=input.type==="password"?I.eye:I.eyeOff;input.focus();},
+  "do-create":()=>busy(async()=>{
+    const pw=val("cmPw"),pw2=val("cmPw2");
+    const answers=[val("cmQ1").trim(),val("cmQ2").trim(),val("cmQ3").trim()];
+    if(pw.length<8)throw "Password utama minimal 8 karakter. Lebih panjang lebih aman.";
+    if(pw!==pw2)throw "Password utama dan ulangannya belum sama. Periksa lagi ya.";
+    if(answers.some(a=>!a))throw "Ketiga pertanyaan pemulihan harus dijawab.";
+    const name=val("profileNameInput").trim();
+    const res=await invoke("create_vault",{password:pw,answers,profileName:name});
+    S.recoveryCodes=(res&&res.recovery_codes)||[];S.recoverySaved=false;
+    await refreshStatus();await loadVault();
+    S.browseOnly=false;S.view="recovery";
+    toast("Brankas berhasil dibuat! Sekarang simpan recovery code-nya.");
+  }),
+  "download-pdf":()=>busy(async()=>{
+    const b64=await invoke("export_recovery_pdf",{codes:S.recoveryCodes});
+    if(!b64)throw "PDF tidak bisa dibuat. Tulis kodenya di kertas ya.";
+    downloadPdf(b64);
+    toast("PDF recovery code diunduh. Simpan di tempat aman, jangan dibagikan!");
+  }),
+  "recovery-done":async()=>{
+    S.recoveryCodes=[];S.recoverySaved=false;await enterApp();
+    toast("Selamat datang di KeyNest! Ketuk + untuk menambah password.");
+  },
+  "do-unlock":()=>busy(async()=>{
+    await invoke("unlock",{password:val("unlockPw")});
+    await enterApp();toast("Brankas terbuka. Selamat datang kembali!");
+  }),
+  "open-forgot":()=>{S.forgotMode="code";openSheet({type:"forgot"});},
+  "forgot-mode":el=>{S.forgotMode=el.dataset.mode;renderSheet();},
+  "do-unlock-recovery":()=>busy(async()=>{
+    const code=val("fgCode").trim();
+    if(!code)throw "Masukkan recovery code dulu ya.";
+    await invoke("unlock_recovery",{code});
+    await enterApp();
+    toast("Terbuka dengan recovery code. Segera ganti password utama di Pengaturan!");
+  }),
+  "do-unlock-answers":()=>busy(async()=>{
+    const answers=[val("fgQ1").trim(),val("fgQ2").trim(),val("fgQ3").trim()];
+    if(answers.some(a=>!a))throw "Jawab ketiga pertanyaannya dulu ya.";
+    await invoke("unlock_answers",{answers});
+    await enterApp();
+    toast("Terbuka dengan jawaban pertanyaan. Segera ganti password utama di Pengaturan!");
+  }),
+  "lock-now":()=>doLock(false),
+  "autolock":el=>{
+    S.autoLockMin=parseInt(el.dataset.min,10);
+    localStorage.setItem("keynest_autolock",String(S.autoLockMin));
+    render();
+    toast(S.autoLockMin?`Kunci otomatis setelah ${S.autoLockMin} menit tidak dipakai.`
+      :"Kunci otomatis dimatikan. Ingat mengunci sendiri ya!");
+  },
+  "open-change-pw":()=>openSheet({type:"change-pw"}),
+  "do-change-pw":()=>busy(async()=>{
+    const oldPassword=val("cpOld"),newPassword=val("cpNew");
+    if(newPassword.length<8)throw "Password baru minimal 8 karakter.";
+    if(newPassword!==val("cpNew2"))throw "Password baru dan ulangannya belum sama.";
+    await invoke("change_master_password",{oldPassword,newPassword});
+    closeSheet();toast("Password utama berhasil diganti.");
+  }),
+  "open-privacy":()=>openSheet({type:"privacy"}),
+  "open-security-info":()=>openSheet({type:"security-info"}),
+  "open-about":()=>openSheet({type:"about"}),
+  "change-photo":()=>{
+    if(!requireVault("mengganti foto profil"))return;
+    $("#photoInput").click();},
+  "remove-photo":()=>busy(async()=>{
+    await invoke("save_profile",{name:profileInputValue(),photo:""});
+    await loadVault();toast("Foto profil dihapus.");
+  }),
+  "save-profile":()=>busy(async()=>{
+    if(!requireVault("menyimpan profil"))return;
+    const name=val("profileNameInput").trim();
+    if(!name)throw "Nama profil tidak boleh kosong.";
+    await invoke("save_profile",{name,photo:S.vault.profile.photo||""});
+    await refreshStatus();await loadVault();
+    toast("Profil tersimpan.");
+  }),
+  /* folder */
+  "open-folder":el=>{S.folderId=el.dataset.id||null;S.tab="home";closeSheet();render();},
+  "add-folder":()=>{
+    if(!requireVault("membuat folder"))return;
+    openSheet({type:"folder-form",draft:{id:"",name:"",parent_id:S.folderId||null}});},
+  "add-folder-in":el=>{
+    if(!requireVault("membuat folder"))return;
+    openSheet({type:"folder-form",draft:{id:"",name:"",parent_id:el.dataset.id}});},
+  "edit-folder":el=>{
+    const f=folderById(el.dataset.id);if(!f)return;
+    openSheet({type:"folder-form",draft:{id:f.id,name:f.name,parent_id:f.parent_id||null}});},
+  "folder-menu":el=>openSheet({type:"folder-menu",id:el.dataset.id}),
+  "save-folder":()=>busy(async()=>{
+    const d=S.sheet.draft;
+    const name=val("ffName").trim();
+    if(!name)throw "Nama folder tidak boleh kosong.";
+    const saved=await invoke("save_folder",{folder:{id:d.id||"",name,parent_id:val("ffParent")||null}});
+    await loadVault();closeSheet();
+    if(saved&&saved.id&&!d.id)S.folderId=saved.id;
+    toast(d.id?"Folder diperbarui.":`Folder “${name}” dibuat.`);
+  }),
+  "ask-delete-folder":el=>{
+    const f=folderById(el.dataset.id);if(!f)return;
+    openSheet({type:"confirm",kind:"folder",id:f.id,title:"Hapus Folder?",
+      message:`Folder “${f.name}” beserta SEMUA folder dan password di dalamnya (${countInFolder(f.id)} password) akan dihapus permanen dan tidak bisa dikembalikan.`,
+      confirmLabel:"Ya, Hapus Folder dan Isinya"});},
+  /* entri */
+  "add-entry":()=>{
+    if(!requireVault("menambah password"))return;
+    S.entryDraft={id:"",folder_id:S.folderId||null,name:"",username:"",password:"",
+      url:"",notes:"",favorite:false,logo:"",showPw:false};
+    openSheet({type:"entry-form"});},
+  "edit-entry":el=>{
+    const e=entryById(el.dataset.id);if(!e)return;
+    S.entryDraft={...e,showPw:false};
+    openSheet({type:"entry-form"});},
+  "open-entry":el=>{S.detailShowPw=false;openSheet({type:"detail",id:el.dataset.id});},
+  "detail-toggle-pw":()=>{S.detailShowPw=!S.detailShowPw;renderSheet();},
+  "copy-entry-pw":el=>{
+    const e=entryById(el.dataset.id);if(!e)return;
+    if(!e.password){toast("Password akun ini kosong.",true);return;}
+    copyText(e.password,`Password “${e.name}” tersalin`);},
+  "copy-text":el=>copyText(el.dataset.copy||"",el.dataset.label||"Tersalin"),
+  "toggle-favorite":el=>busy(async()=>{
+    const e=entryById(el.dataset.id);if(!e)return;
+    await invoke("save_entry",{entry:{id:e.id,folder_id:e.folder_id||null,name:e.name,
+      username:e.username||"",password:e.password||"",url:e.url||"",notes:e.notes||"",
+      favorite:!e.favorite,logo:""}});
+    await loadVault();
+    toast(e.favorite?"Dihapus dari Prioritas.":"Ditandai sebagai Prioritas");
+  }),
+  "ask-delete-entry":el=>{
+    const e=entryById(el.dataset.id);if(!e)return;
+    openSheet({type:"confirm",kind:"entry",id:e.id,title:"Hapus Password?",
+      message:`Password “${e.name}” akan dihapus permanen dari brankas dan tidak bisa dikembalikan.`,
+      confirmLabel:"Ya, Hapus Permanen"});},
+  "do-confirm":()=>busy(async()=>{
+    const c=S.sheet;
+    if(c.kind==="entry"){
+      await invoke("delete_entry",{id:c.id});
+      await loadVault();closeSheet();toast("Password dihapus.");
+    }else if(c.kind==="folder"){
+      await invoke("delete_folder",{id:c.id});
+      if(S.folderId===c.id||folderPath(S.folderId).some(f=>f.id===c.id))S.folderId=null;
+      await loadVault();closeSheet();toast("Folder beserta isinya dihapus.");
+    }
+  }),
+  /* form entri */
+  "entry-toggle-pw":()=>{readEntryDraftFromDom();S.entryDraft.showPw=!S.entryDraft.showPw;renderSheet();},
+  "entry-toggle-fav":()=>{readEntryDraftFromDom();S.entryDraft.favorite=!S.entryDraft.favorite;renderSheet();},
+  "gen-toggle":el=>{
+    readEntryDraftFromDom();
+    const k=el.dataset.key;S.gen[k]=!S.gen[k];
+    if(!S.gen.numbers&&!S.gen.symbols&&!S.gen.uppercase&&!S.gen.lowercase){
+      S.gen[k]=true;toast("Minimal satu jenis karakter harus aktif.",true);
+    }
+    renderSheet();},
+  "gen-make":()=>busy(async()=>{
+    readEntryDraftFromDom();
+    S.gen.length=parseInt(val("genLen")||"16",10);
+    const pw=await invoke("generate_password",{length:S.gen.length,numbers:S.gen.numbers,
+      symbols:S.gen.symbols,uppercase:S.gen.uppercase,lowercase:S.gen.lowercase});
+    S.entryDraft.password=String(pw||"");S.entryDraft.showPw=true;
+    renderSheet();
+    toast("Password acak dibuat. Ketuk lagi untuk membuat yang lain.");
+  }),
+  "save-entry":()=>busy(async()=>{
+    readEntryDraftFromDom();
+    const d=S.entryDraft;
+    if(!d.name.trim())throw "Nama akun tidak boleh kosong.";
+    const saved=await invoke("save_entry",{entry:{id:d.id||"",folder_id:d.folder_id||null,
+      name:d.name.trim(),username:d.username.trim(),password:d.password,
+      url:d.url.trim(),notes:d.notes,favorite:!!d.favorite,logo:""}});
+    await loadVault();closeSheet();
+    toast(d.id?"Perubahan tersimpan.":`Password “${(saved&&saved.name)||d.name.trim()}” tersimpan dengan aman.`);
+  })
+};
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-action]");
+  if(!el)return;
+  const action=el.dataset.action;
+  /* tombol kecil di dalam baris tidak ikut membuka baris */
+  if(action!=="open-entry"&&action!=="open-folder")e.stopPropagation();
+  if(actions[action])actions[action](el,e);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.id==="unlockPw"){actions["do-unlock"]();return;}
+  if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("row")){
+    const el=e.target;if(actions[el.dataset.action])actions[el.dataset.action](el,e);}
+  if(e.key==="Escape"&&S.sheet)closeSheet();
+});
+document.addEventListener("input",e=>{
+  const id=e.target.id;
+  if(id==="searchInput"){
+    S.query=e.target.value;
+    const pos=e.target.selectionStart;
+    render();
+    const i=$("#searchInput");if(i){i.focus();try{i.setSelectionRange(pos,pos);}catch(_){}}
+  }
+  if(id==="cmPw"||id==="cpNew"){
+    const st=pwStrength(e.target.value);
+    const meter=$(id==="cmPw"?"#cmMeter":"#cpMeter");
+    const txt=$(id==="cmPw"?"#cmMeterTxt":"#cpMeterTxt");
+    if(meter){meter.style.width=st.pct+"%";meter.style.background=st.color;}
+    if(txt)txt.textContent=e.target.value?("Kekuatan: "+st.label):"Kekuatan password akan dinilai di sini.";
+  }
+  if(id==="efPw"){
+    const st=pwStrength(e.target.value);
+    const meter=$("#efMeter"),txt=$("#efMeterTxt");
+    if(meter){meter.style.width=st.pct+"%";meter.style.background=st.color;}
+    if(txt)txt.textContent=e.target.value?st.label:"Ketik password atau buat dengan generator di bawah.";
+  }
+  if(id==="genLen"){
+    S.gen.length=parseInt(e.target.value,10);
+    const v=$("#genLenVal");if(v)v.textContent=S.gen.length+" huruf";
+  }
+  if(id==="savedCheck"){
+    S.recoverySaved=e.target.checked;
+    const btn=$("#recoveryContinue");if(btn)btn.disabled=!e.target.checked;
+  }
+});
+$("#photoInput").addEventListener("change",async e=>{
+  const file=e.target.files&&e.target.files[0];
+  e.target.value="";
+  if(!file)return;
+  await busy(async()=>{
+    const photo=await shrinkPhoto(file);
+    await invoke("save_profile",{name:profileInputValue(),photo});
+    await refreshStatus();await loadVault();
+    toast("Foto profil diperbarui.");
+  });
+});
+
+/* ================= mulai ================= */
+applyTheme();
+(async()=>{
+  try{
+    await refreshStatus();
+    if(S.status.exists&&S.status.unlocked){await loadVault();S.view="app";}
+    else if(S.status.exists)S.view="unlock";
+    else S.view="welcome";
+  }catch(e){
+    S.view="welcome";
+    setTimeout(()=>toast("Tidak bisa membaca status brankas: "+errText(e),true),300);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
