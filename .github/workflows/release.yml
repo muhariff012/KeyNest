@@ -1,0 +1,101 @@
+name: Release (APK Android)
+# Upload/commit ke main atau Actions > Release > Run workflow.
+# Membangun APK arm64 KeyNest (offline penuh), lalu menerbitkan Release GitHub.
+# APK ditandatangani kunci rilis bila secret environment "release" diisi;
+# bila belum, ditandatangani kunci debug dan namanya berakhiran -debugsigned.
+permissions: {}
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  android:
+    name: APK Android arm64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    environment: release
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Rust dan target Android
+        run: |
+          rustup toolchain install stable --profile minimal --target aarch64-linux-android
+          rustup default stable
+      - name: Android SDK dan NDK
+        run: |
+          set -euo pipefail
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          NDK="$("$SDKM" --list 2>/dev/null | grep -oE 'ndk;2[89]\.[0-9]+\.[0-9]+' | sort -V | tail -1)"
+          "$SDKM" --install "$NDK" > /dev/null
+          echo "NDK_HOME=$ANDROID_HOME/ndk/${NDK#ndk;}" >> "$GITHUB_ENV"
+      - name: Tauri CLI
+        run: npm install -g @tauri-apps/cli@^2
+      - run: cargo fetch --locked --manifest-path src-tauri/Cargo.toml
+      - name: Buat proyek Android, ikon KeyNest, hapus izin INTERNET
+        run: |
+          set -euo pipefail
+          tauri android init --ci
+          tauri icon src-tauri/icons/icon.png
+          MANIFEST=src-tauri/gen/android/app/src/main/AndroidManifest.xml
+          sed -i '/android.permission.INTERNET/d' "$MANIFEST"
+          sed -i 's/android:usesCleartextTraffic="[^"]*"/android:usesCleartextTraffic="false"/' "$MANIFEST"
+          ! grep -q 'android.permission.INTERNET' "$MANIFEST"
+          grep -q 'usesCleartextTraffic="false"' "$MANIFEST"
+      - name: Bangun APK arm64
+        run: tauri android build --apk --target aarch64 --ci
+      - name: Tanda tangan dan verifikasi offline
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          VERSION="$(python3 -c "import json;print(json.load(open('src-tauri/tauri.conf.json'))['version'])")"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          UNSIGNED="$(find src-tauri/gen/android/app/build/outputs/apk -name '*-unsigned.apk' | head -1)"
+          [ -n "$UNSIGNED" ] || { echo "::error::APK rilis tidak ditemukan"; exit 1; }
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"; mkdir -p release
+          "$BT/zipalign" -P 16 -f 4 "$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            OUT="release/KeyNest-${VERSION}-arm64.apk"
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KS_PASS \
+              --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out "$OUT" "$RUNNER_TEMP/aligned.apk"
+          else
+            echo "::warning::Secret penandatanganan belum diisi; APK debug-signed untuk uji pribadi."
+            keytool -genkeypair -keystore "$RUNNER_TEMP/debug.jks" -storepass android -keypass android \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US" > /dev/null 2>&1
+            OUT="release/KeyNest-${VERSION}-arm64-debugsigned.apk"
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/debug.jks" --ks-pass pass:android \
+              --ks-key-alias androiddebugkey --key-pass pass:android --out "$OUT" "$RUNNER_TEMP/aligned.apk"
+          fi
+          "$BT/apksigner" verify --verbose --print-certs "$OUT"
+          if "$BT/aapt2" dump permissions "$OUT" | grep -q INTERNET; then
+            echo "::error::APK masih punya izin INTERNET"; exit 1
+          fi
+          cd release && sha256sum ./*.apk | tee SHA256SUMS
+      - name: Hapus keystore dari runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/debug.jks"
+      - name: Terbitkan Release GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "::error::Release v$VERSION sudah ada. Naikkan versi di src-tauri/tauri.conf.json, package.json, dan src-tauri/Cargo.toml."
+            exit 1
+          fi
+          gh release create "v$VERSION" release/*.apk release/SHA256SUMS \
+            --title "KeyNest v$VERSION" \
+            --notes "KeyNest v$VERSION — pengelola password lokal, offline penuh tanpa izin INTERNET. Ikon akun dibuat lokal dari huruf awal nama."
