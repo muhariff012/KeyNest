@@ -493,6 +493,38 @@ select.input{text-overflow:ellipsis}
   .settingsStack .menuRow,.settingsStack .expandBtn{padding:11px 11px;gap:10px}
 }
 @media(max-width:330px){.profileActions{grid-template-columns:1fr}}
+
+/* ---------- KeyNest v1.1.3: warna/ikon tanpa inline style (WebView Android) ---------- */
+.mi,.fi{background:linear-gradient(135deg,#7c3aed,#d946ef);color:#fff!important;flex:none}
+.mi svg,.fi svg{display:block;color:#fff!important;stroke:#fff}
+.fi svg[fill="currentColor"],.mi svg[fill="currentColor"]{fill:#fff}
+.toneBlue{background:linear-gradient(135deg,#2563eb,#0891b2)}
+.tonePink{background:linear-gradient(135deg,#db2777,#f59e0b)}
+.toneGreen{background:linear-gradient(135deg,#059669,#65a30d)}
+.toneVioletBlue{background:linear-gradient(135deg,#9333ea,#2563eb)}
+.toneTheme{background:linear-gradient(135deg,#0369a1,#06b6d4)}
+.themeBtn .swatch{border:2px solid rgba(15,23,42,.22);box-shadow:0 7px 16px rgba(15,23,42,.24),inset 0 1px 0 rgba(255,255,255,.45);color:#fff}
+.themeBtn .swatch svg{color:#fff;stroke:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.swatch-senja{background:linear-gradient(135deg,#7c3aed,#d946ef)}
+.swatch-laut{background:linear-gradient(135deg,#0369a1,#22d3ee)}
+.swatch-zamrud{background:linear-gradient(135deg,#047857,#34d399)}
+.swatch-hangat{background:linear-gradient(135deg,#ea580c,#f59e0b)}
+.swatch-malam{background:linear-gradient(135deg,#17122b,#7c3aed)}
+.logoTone0{background:linear-gradient(135deg,#7c3aed,#2563eb)}.logoTone1{background:linear-gradient(135deg,#2563eb,#db2777)}
+.logoTone2{background:linear-gradient(135deg,#db2777,#059669)}.logoTone3{background:linear-gradient(135deg,#059669,#d97706)}
+.logoTone4{background:linear-gradient(135deg,#d97706,#0891b2)}.logoTone5{background:linear-gradient(135deg,#0891b2,#9333ea)}
+.logoTone6{background:linear-gradient(135deg,#9333ea,#dc2626)}.logoTone7{background:linear-gradient(135deg,#dc2626,#7c3aed)}
+.pad20{padding:20px}.pad18{padding:18px}.heroCompact{padding-top:22px}.flexMin{flex:1;min-width:0}
+.linkFlush{padding-left:0}.noMarginBottom{margin-bottom:0}.spacer14{height:14px}
+.questionTitle{font-size:16px;margin:8px 0 4px}.detailTitle{font-size:25px;margin-top:14px;overflow-wrap:anywhere}
+.genHint{margin:4px 0 6px}.aboutMark{width:84px;height:84px;border-radius:26px}.aboutTitle{font-size:24px}
+.statGood{color:var(--good)}.statWarn{color:var(--warn)}.statBad{color:var(--bad)}
+.dotRisk{background:rgba(254,226,226,.95);color:#dc2626}.dotWeak{background:rgba(254,243,199,.95);color:#d97706}.dotInfo{background:rgba(219,234,254,.95);color:#2563eb}
+.meter i{display:block;height:100%;width:4%;background:#dc2626;transition:width .2s}
+.meterPct4{width:4%!important}.meterPct18{width:18%!important}.meterPct36{width:36%!important}.meterPct54{width:54%!important}
+.meterPct72{width:72%!important}.meterPct88{width:88%!important}.meterPct100{width:100%!important}
+.meterBad{background:#dc2626!important}.meterWarn{background:#d97706!important}.meterLime{background:#65a30d!important}.meterGood{background:#059669!important}
+.clipboardProbe{position:fixed;opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -524,7 +556,7 @@ function toast(msg,err){
 async function copyText(text,label){
   try{await navigator.clipboard.writeText(text);}
   catch(e){
-    const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    const ta=document.createElement("textarea");ta.value=text;ta.className="clipboardProbe";
     document.body.appendChild(ta);ta.select();
     try{document.execCommand("copy");}catch(_){}
     ta.remove();
@@ -539,7 +571,7 @@ function pwStrength(pw){
   if(/\d/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;
   const pct=[4,18,36,54,72,88,100][s];
   const label=["Sangat lemah","Sangat lemah","Lemah","Cukup","Kuat","Sangat kuat","Luar biasa kuat"][s];
-  const color=s<=2?"#dc2626":s===3?"#d97706":s===4?"#65a30d":"#059669";
+  const color=s<=2?"meterBad":s===3?"meterWarn":s===4?"meterLime":"meterGood";
   return{score:s,pct,label,color};
 }
 function classify(pw,reused){
@@ -549,10 +581,10 @@ function classify(pw,reused){
   return"strong";
 }
 const PALETTE=["#7c3aed","#2563eb","#db2777","#059669","#d97706","#0891b2","#9333ea","#dc2626"];
-function colorFor(name){let h=0;const s=String(name||"?");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length];}
+function colorFor(name){let h=0;const s=String(name||"?");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%PALETTE.length;}
 function initialOf(name){const s=String(name||"?").trim();return s?s[0].toUpperCase():"?";}
 function logoHtml(item,cls){
-  return `<div class="logo ${cls||""}" style="background:linear-gradient(135deg,${colorFor(item&&item.name)},${colorFor((item&&item.name)+"x")})">${esc(initialOf(item&&item.name))}</div>`;
+  return `<div class="logo logoTone${colorFor(item&&item.name)} ${cls||""}">${esc(initialOf(item&&item.name))}</div>`;
 }
 
 /* ================= ikon SVG original ================= */
@@ -723,13 +755,7 @@ const S={
   busy:false
 };
 let autoTimer=null;
-const THEMES=[
-  ["senja","Ungu Senja","linear-gradient(135deg,#7c3aed,#d946ef)"],
-  ["laut","Biru Laut","linear-gradient(135deg,#0369a1,#22d3ee)"],
-  ["zamrud","Hijau Zamrud","linear-gradient(135deg,#047857,#34d399)"],
-  ["hangat","Oranye Hangat","linear-gradient(135deg,#ea580c,#f59e0b)"],
-  ["malam","Malam Gelap","linear-gradient(135deg,#241640,#7c3aed)"]
-];
+const THEMES=[["senja","Ungu Senja"],["laut","Biru Laut"],["zamrud","Hijau Zamrud"],["hangat","Oranye Hangat"],["malam","Malam Gelap"]];
 function applyTheme(){
   if(!THEMES.some(t=>t[0]===S.theme))S.theme="senja";
   document.body.dataset.theme=S.theme;
@@ -818,11 +844,11 @@ function viewWelcome(){
       di perangkat ini saja. Tidak ada server, tidak ada yang mengintip.</p>
     </div>
     <div class="card mt20">
-      <div class="feat"><div class="fi" style="background:linear-gradient(135deg,#7c3aed,#d946ef)">${I.key}</div>
+      <div class="feat"><div class="fi">${I.key}</div>
         <div><b>Satu password utama</b><p>Cukup ingat satu password utama untuk membuka semua password lain.</p></div></div>
-      <div class="feat"><div class="fi" style="background:linear-gradient(135deg,#2563eb,#0891b2)">${I.shield}</div>
+      <div class="feat"><div class="fi toneBlue">${I.shield}</div>
         <div><b>Terenkripsi di perangkat</b><p>Data dikunci dengan enkripsi kuat dan tidak pernah dikirim ke mana pun.</p></div></div>
-      <div class="feat"><div class="fi" style="background:linear-gradient(135deg,#db2777,#f59e0b)">${I.folder}</div>
+      <div class="feat"><div class="fi tonePink">${I.folder}</div>
         <div><b>Rapi dengan folder</b><p>Kelompokkan akun dalam folder, bahkan folder di dalam folder.</p></div></div>
     </div>
     <div class="stack mt20">
@@ -851,7 +877,7 @@ function viewUnlock(){
       <p class="sub mt14">${name?`Halo, <b>${esc(name)}</b>. `:""}Masukkan password utama
       untuk membuka KeyNest kamu.</p>
     </div>
-    <div class="card mt20" style="padding:20px">
+    <div class="card mt20 pad20">
       ${pwField("unlockPw","Password utama","Masukkan password utama","current-password")}
       <button class="btn btnPrimary" data-action="do-unlock" ${S.busy?"disabled":""}>${I.lock} Buka KeyNest</button>
       <div class="center"><button class="linkBtn" data-action="open-forgot">Lupa password?</button></div>
@@ -862,7 +888,7 @@ function viewUnlock(){
 }
 function viewRecovery(){
   return `<div class="scroll noNav">
-    <div class="hero" style="padding-top:22px">
+    <div class="hero heroCompact">
       <div class="heroMark">${I.logo}</div>
       <h1 class="big">Simpan recovery code ini</h1>
       <p class="sub mt14">Kode-kode ini adalah kunci cadangan kalau kamu lupa password utama.</p>
@@ -874,7 +900,8 @@ function viewRecovery(){
     <div class="codeList">
       ${S.recoveryCodes.map((c,i)=>`<div class="codeItem"><span class="no">${i+1}</span><code>${esc(c)}</code></div>`).join("")}
     </div>
-    <button class="btn btnSoft" data-action="download-pdf">${I.download} Unduh PDF Recovery Code</button>
+    <button class="btn btnSoft" data-action="download-pdf">${I.download} Simpan PDF Recovery Code</button>
+    <p class="hint center mt14">Di Android akan muncul pilihan lokasi simpan. Pilih folder tujuan, misalnya Download, lalu ketuk Simpan.</p>
     <label class="checkRow mt14">
       <input type="checkbox" id="savedCheck" ${S.recoverySaved?"checked":""}>
       <span>Saya sudah menyimpan kelima recovery code di tempat yang aman.</span>
@@ -902,7 +929,7 @@ function viewApp(){
              ["search","Cari",I.search],["settings","Pengaturan",I.gear]];
   return `
     <div class="topBar">
-      <div style="flex:1;min-width:0">
+      <div class="flexMin">
         <h1>${esc(titles[S.tab])}</h1>
         <div class="sub">${esc(subs[S.tab])}</div>
       </div>
@@ -950,7 +977,7 @@ function tabHome(){
     h+=`<div class="warnBox mt14"><span>${I.alert}</span><div>
       Kamu sedang <b>lihat-lihat dulu</b>. Untuk mulai menyimpan password,
       buat password utama di Pengaturan.
-      <div><button class="linkBtn" data-action="goto-create" style="padding-left:0">Buat Password Utama</button></div>
+      <div><button class="linkBtn linkFlush" data-action="goto-create">Buat Password Utama</button></div>
       </div></div>`;
   }
   if(cur){
@@ -1027,9 +1054,9 @@ function tabAnalysis(){
     <p class="sub mt14">${esc(verdict)}</p>
   </div>
   <div class="statGrid">
-    <div class="card stat"><div class="n" style="color:var(--good)">${a.strong}</div><div class="l"><span class="statIco goodIco">${I.shield}</span>Kuat</div></div>
-    <div class="card stat"><div class="n" style="color:var(--warn)">${a.weak}</div><div class="l"><span class="statIco warnIco">${I.alert}</span>Lemah</div></div>
-    <div class="card stat"><div class="n" style="color:var(--bad)">${a.risk}</div><div class="l"><span class="statIco badIco">${I.alert}</span>Berisiko</div></div>
+    <div class="card stat"><div class="n statGood">${a.strong}</div><div class="l"><span class="statIco goodIco">${I.shield}</span>Kuat</div></div>
+    <div class="card stat"><div class="n statWarn">${a.weak}</div><div class="l"><span class="statIco warnIco">${I.alert}</span>Lemah</div></div>
+    <div class="card stat"><div class="n statBad">${a.risk}</div><div class="l"><span class="statIco badIco">${I.alert}</span>Berisiko</div></div>
   </div>`;
   h+=`<div class="sectionTitle">Yang perlu diperbaiki (${a.issues.length})</div>`;
   if(!a.issues.length){
@@ -1040,22 +1067,19 @@ function tabAnalysis(){
         Tidak ada masalah ditemukan. Semua password kuat, tidak dipakai ulang,
         punya URL, dan belum kedaluwarsa.</div>`;
   }else{
-    const style={
-      risk:["rgba(254,226,226,.95)","#dc2626",I.alert],
-      weak:["rgba(254,243,199,.95)","#d97706",I.alert],
-      info:["rgba(219,234,254,.95)","#2563eb",I.info]};
+    const dotStyle={risk:["dotRisk",I.alert],weak:["dotWeak",I.alert],info:["dotInfo",I.info]};
     h+=`<div class="card listCard">${a.issues.map(it=>{
       const st=style[it.kind];
       return `<button class="issue" data-action="open-entry" data-id="${esc(it.e.id)}">
-        <span class="dot" style="background:${st[0]};color:${st[1]}">${st[2]}</span>
+        <span class="dot ${st[0]}">${st[1]}</span>
         <span><b>${esc(it.title)}</b><p>${esc(it.desc)}</p></span>
       </button>`;}).join("")}</div>`;
   }
-  h+=`<div class="card mt20" style="padding:18px">
+  h+=`<div class="card mt20 pad18">
     <b>Cara membaca halaman ini</b>
-    <p class="sub mt14"><b style="color:var(--good)">Kuat</b> = panjang (12+ karakter) dan beragam.
-    <b style="color:var(--warn)">Lemah</b> = masih pendek atau kurang beragam.
-    <b style="color:var(--bad)">Berisiko</b> = sangat pendek atau dipakai ulang di akun lain.
+    <p class="sub mt14"><b class="statGood">Kuat</b> = panjang (12+ karakter) dan beragam.
+    <b class="statWarn">Lemah</b> = masih pendek atau kurang beragam.
+    <b class="statBad">Berisiko</b> = sangat pendek atau dipakai ulang di akun lain.
     Ketuk masalah untuk membuka akunnya dan memperbaikinya.</p></div>`;
   return h;
 }
@@ -1086,7 +1110,7 @@ function tabSearch(){
 /* ---------- pengaturan ---------- */
 function menuRow(action,icon,bg,title,sub,extra){
   return `<button class="menuRow" data-action="${action}" ${extra||""}>
-    <span class="mi" style="background:${bg}">${icon}</span>
+    <span class="mi ${bg}">${icon}</span>
     <span class="mt"><b>${esc(title)}</b><span>${esc(sub)}</span></span>
     <span class="chev">${I.chev}</span></button>`;
 }
@@ -1094,7 +1118,7 @@ function expandRow(key,icon,bg,title,sub,bodyHtml){
   const open=!!S.expanded[key];
   return `<div class="expand ${open?"open":""}">
     <button class="expandBtn" data-action="toggle-expand" data-key="${key}" aria-expanded="${open}">
-      <span class="mi" style="background:${bg}">${icon}</span>
+      <span class="mi ${bg}">${icon}</span>
       <span class="mt"><b>${esc(title)}</b><span>${esc(sub)}</span></span>
       <span class="chev">${I.chev}</span></button>
     <div class="expandBody"><div class="prose">${bodyHtml}</div></div>
@@ -1112,12 +1136,12 @@ function expandInline(key,title,bodyHtml){
 function themePicker(){
   return `<div class="sectionTitle"><span>Tema</span></div>
   <div class="card themeCard">
-    <div class="cardHead"><span class="mi" style="background:linear-gradient(135deg,var(--violet),var(--magenta))">${I.eye}</span>
+    <div class="cardHead"><span class="mi toneTheme">${I.eye}</span>
       <div><h3>Background aplikasi</h3><p>Ketuk tema, background langsung berubah.</p></div></div>
     <div class="themeGrid" role="group" aria-label="Pilihan tema background">
-      ${THEMES.map(([key,label,grad])=>`<button class="themeBtn ${S.theme===key?"on":""}"
+      ${THEMES.map(([key,label])=>`<button class="themeBtn ${S.theme===key?"on":""}"
         data-action="set-theme" data-theme="${key}" aria-pressed="${S.theme===key}">
-        <span class="swatch" style="background:${grad}">${S.theme===key?I.check:""}</span>
+        <span class="swatch swatch-${key}">${S.theme===key?I.check:""}</span>
         <span class="themeName">${esc(label)}</span></button>`).join("")}
     </div>
   </div>`;
@@ -1130,7 +1154,7 @@ function tabSettings(){
       <p>${exists?"KeyNest terenkripsi di perangkat ini":"KeyNest belum dibuat"}</p></div>
     </div>
     <div class="profileForm">
-      <div class="field" style="margin-bottom:0">
+      <div class="field noMarginBottom">
         <label for="profileNameInput">Nama profil</label>
         <input class="input" id="profileNameInput" value="${esc(profileInputValue())}" maxlength="60" autocomplete="name" placeholder="Nama kamu">
       </div>
@@ -1146,7 +1170,7 @@ function tabSettings(){
 
   if(!exists){
     h+=`<div class="card createCard" id="createMasterCard">
-      <div class="cardHead"><span class="mi" style="background:linear-gradient(135deg,var(--violet),var(--magenta))">${I.lock}</span>
+      <div class="cardHead"><span class="mi">${I.lock}</span>
         <div><h2>Buat Password Utama</h2><p>Satu kunci untuk membuka seluruh brankas.</p></div></div>
       ${expandInline("create-guide","Keterangan lengkap: cara membuat password kuat",`
         <p>Password utama adalah <b>satu-satunya kunci</b> brankas kamu.
@@ -1158,10 +1182,10 @@ function tabSettings(){
         ${pwField("cmPw","Password utama","Minimal 8 karakter, lebih panjang lebih baik","new-password")}
         <div class="meter"><i id="cmMeter"></i></div>
         <div class="meterTxt" id="cmMeterTxt">Kekuatan password akan dinilai di sini.</div>
-        <div style="height:14px"></div>
+        <div class="spacer14"></div>
         ${pwField("cmPw2","Ulangi password utama","Ketik sekali lagi yang sama persis","new-password")}
       </div>
-      <h3 style="font-size:16px;margin:8px 0 4px">Pertanyaan pemulihan</h3>
+      <h3 class="questionTitle">Pertanyaan pemulihan</h3>
       <p class="sub">Cadangan bila lupa password utama. Ingat persis jawabannya.</p>
       ${expandInline("create-questions","Keterangan lengkap: peringatan pertanyaan",`
         <p>Kalau lupa password utama, brankas bisa dibuka dengan menjawab
@@ -1183,13 +1207,13 @@ function tabSettings(){
     </div>`;
   }else{
     h+=`<div class="sectionTitle"><span>Keamanan</span></div><div class="card listCard">
-      ${menuRow("open-change-pw",I.key,"linear-gradient(135deg,var(--violet),var(--magenta))",
+      ${menuRow("open-change-pw",I.key,"",
         "Ganti Password Utama","Perlu password lama")}
-      ${menuRow("lock-now",I.lock,"linear-gradient(135deg,var(--blue),var(--violet2))",
+      ${menuRow("lock-now",I.lock,"toneBlue",
         "Kunci Sekarang","Buka lagi dengan password utama")}
     </div>
     <div class="card securityCard">
-      <div class="cardHead"><span class="mi" style="background:linear-gradient(135deg,var(--blue),var(--violet2))">${I.clock}</span>
+      <div class="cardHead"><span class="mi toneBlue">${I.clock}</span>
         <div><h3>Kunci otomatis</h3><p>Mengunci sendiri bila tidak dipakai.</p></div></div>
       <div class="seg autolockSeg" role="group" aria-label="Kunci otomatis">
         ${[[1,"1 menit"],[5,"5 menit"],[15,"15 menit"],[0,"Tidak"]].map(([v,l])=>
@@ -1199,14 +1223,14 @@ function tabSettings(){
   }
 
   h+=`<div class="sectionTitle"><span>Informasi</span></div><div class="card listCard">
-    ${expandRow("privacy",I.doc,"linear-gradient(135deg,#059669,#65a30d)",
+    ${expandRow("privacy",I.doc,"toneGreen",
       "Kebijakan Privasi","Ketuk untuk keterangan lengkap",privacyHtml())}
-    ${expandRow("security",I.shield,"linear-gradient(135deg,#db2777,#f59e0b)",
+    ${expandRow("security",I.shield,"tonePink",
       "Keamanan & Peringatan","Ketuk untuk keterangan lengkap",securityHtml())}
-    ${expandRow("about",I.info,"linear-gradient(135deg,var(--violet2),var(--blue))",
-      "Tentang KeyNest","Versi 1.1.1 · ketuk untuk keterangan lengkap",aboutHtml())}
+    ${expandRow("about",I.info,"toneVioletBlue",
+      "Tentang KeyNest","Versi 1.1.3 · ketuk untuk keterangan lengkap",aboutHtml())}
   </div>
-  <p class="versionLine">KeyNest versi 1.1.1</p></div>`;
+  <p class="versionLine">KeyNest versi 1.1.3</p></div>`;
   return h;
 }
 /* ================= sheet ================= */
@@ -1253,7 +1277,7 @@ function sheetDetail(id){
   const pwShown=S.detailShowPw?e.password:"*".repeat(Math.min(16,Math.max(8,(e.password||"").length)));
   return sheetShell("Detail Password",`
     <div class="center">${logoHtml(e,"big")}
-      <h2 style="font-size:25px;margin-top:14px;overflow-wrap:anywhere">${esc(e.name)}</h2>
+      <h2 class="detailTitle">${esc(e.name)}</h2>
       <div class="mt14">${chip} ${e.favorite?'<span class="chip chipWarn">'+I.starFill+'Prioritas</span>':""}</div>
     </div>
     <div class="card mt20">
@@ -1315,12 +1339,12 @@ function sheetEntryForm(){
         <button type="button" class="eyeBtn" data-action="entry-toggle-pw" aria-label="Tampil atau sembunyikan password">
           ${d.showPw?I.eyeOff:I.eye}</button>
       </div>
-      <div class="meter"><i id="efMeter" style="width:${st.pct}%;background:${st.color}"></i></div>
+      <div class="meter"><i id="efMeter" class="meterPct${st.pct} ${st.color}"></i></div>
       <div class="meterTxt" id="efMeterTxt">${d.password?esc(st.label):"Ketik password atau buat dengan generator di bawah."}</div>
     </div>
     <div class="genBox">
       <b class="genTitle">${I.dice} Generator password</b>
-      <p class="hint" style="margin:4px 0 6px">Buat password acak yang kuat, tanpa perlu memikirkannya sendiri.</p>
+      <p class="hint genHint">Buat password acak yang kuat, tanpa perlu memikirkannya sendiri.</p>
       <div class="lenRow">
         <input type="range" id="genLen" min="8" max="32" step="1" value="${S.gen.length}"
           aria-label="Panjang password">
@@ -1338,7 +1362,7 @@ function sheetEntryForm(){
       <p class="hint">URL membantu memastikan password dipakai di situs yang benar.</p></div>
     <div class="logoPrev">
       ${logoHtml({name:d.name||"?"})}
-      <div style="flex:1;min-width:0">
+      <div class="flexMin">
         <b>Ikon lokal</b>
         <p class="hint">Huruf awal nama dibuat di perangkat. KeyNest offline penuh, tidak mengambil logo dari internet.</p>
       </div>
@@ -1434,7 +1458,7 @@ function sheetChangePw(){
       ${pwField("cpNew","Password utama baru","Minimal 8 karakter","new-password")}
       <div class="meter"><i id="cpMeter"></i></div>
       <div class="meterTxt" id="cpMeterTxt">Kekuatan password baru akan dinilai di sini.</div>
-      <div style="height:14px"></div>
+      <div class="spacer14"></div>
       ${pwField("cpNew2","Ulangi password utama baru","","new-password")}
     </div>
     <button class="btn btnPrimary" data-action="do-change-pw" ${S.busy?"disabled":""}>Ganti Password Utama</button>`);
@@ -1502,16 +1526,16 @@ function securityHtml(){
 }
 function aboutHtml(){
   return `<div class="center">
-    <div class="heroMark" style="width:84px;height:84px;border-radius:26px">${I.logo}</div>
-    <h2 style="font-size:24px">KeyNest</h2>
+    <div class="heroMark aboutMark">${I.logo}</div>
+    <h2 class="aboutTitle">KeyNest</h2>
     <p class="sub mt14">Pengelola password pribadi yang sederhana,<br>
     terenkripsi, dan sepenuhnya milikmu.</p>
-    <div class="mt14"><span class="chip chipInfo">Versi 1.1.1</span></div>
+    <div class="mt14"><span class="chip chipInfo">Versi 1.1.3</span></div>
   </div>
   <div class="card mt20">
     <div class="kv"><div class="k">Enkripsi</div><div class="v">Argon2id + XChaCha20-Poly1305 (lokal)</div></div>
     <div class="kv"><div class="k">Server</div><div class="v">Tidak ada — data hanya di perangkat ini</div></div>
-    <div class="kv"><div class="k">Versi</div><div class="v">1.1.1</div></div>
+    <div class="kv"><div class="k">Versi</div><div class="v">1.1.3</div></div>
   </div>
   <p class="hint center mt14">Jaga password utama dan recovery code-mu baik-baik.
   Keduanya adalah kunci satu-satunya ke brankas ini.</p>`;
@@ -1553,12 +1577,23 @@ async function busy(fn){
   finally{S.busy=false;render();}
 }
 function downloadPdf(base64){
+  // Android WebView mengabaikan unduhan Blob/<a download>, jadi di APK
+  // PDF diserahkan ke jembatan native yang membuka pemilih lokasi simpan
+  // sistem (ACTION_CREATE_DOCUMENT) dan menulis file ke lokasi pilihan.
+  if(window.KeyNestNative&&typeof window.KeyNestNative.saveRecoveryPdf==="function"){
+    if(!window.KeyNestNative.saveRecoveryPdf(base64))
+      throw "PDF tidak valid. Tulis kodenya di kertas ya.";
+    return "native";
+  }
+  if(TAURI&&/Android/i.test(navigator.userAgent||""))
+    throw "Penyimpanan PDF Android belum siap. Tutup lalu buka lagi KeyNest, kemudian coba lagi.";
   const bin=atob(base64);const bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
   const a=document.createElement("a");a.href=url;a.download="KeyNest-Recovery-Code.pdf";
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),4000);
+  return "browser";
 }
 function shrinkPhoto(file){
   return new Promise((resolve,reject)=>{
@@ -1613,8 +1648,10 @@ const actions={
   "download-pdf":()=>busy(async()=>{
     const b64=await invoke("export_recovery_pdf",{codes:S.recoveryCodes});
     if(!b64)throw "PDF tidak bisa dibuat. Tulis kodenya di kertas ya.";
-    downloadPdf(b64);
-    toast("PDF recovery code diunduh. Simpan di tempat aman, jangan dibagikan!");
+    const mode=downloadPdf(b64);
+    toast(mode==="native"
+      ? "Pilih lokasi menyimpan PDF, lalu ketuk Simpan. Jangan bagikan file ini!"
+      : "PDF recovery code diunduh. Simpan di tempat aman, jangan dibagikan!");
   }),
   "recovery-done":async()=>{
     S.recoveryCodes=[];S.recoverySaved=false;await enterApp();
@@ -1798,13 +1835,13 @@ document.addEventListener("input",e=>{
     const st=pwStrength(e.target.value);
     const meter=$(id==="cmPw"?"#cmMeter":"#cpMeter");
     const txt=$(id==="cmPw"?"#cmMeterTxt":"#cpMeterTxt");
-    if(meter){meter.style.width=st.pct+"%";meter.style.background=st.color;}
+    if(meter){meter.className="meterPct"+st.pct+" "+st.color;}
     if(txt)txt.textContent=e.target.value?("Kekuatan: "+st.label):"Kekuatan password akan dinilai di sini.";
   }
   if(id==="efPw"){
     const st=pwStrength(e.target.value);
     const meter=$("#efMeter"),txt=$("#efMeterTxt");
-    if(meter){meter.style.width=st.pct+"%";meter.style.background=st.color;}
+    if(meter){meter.className="meterPct"+st.pct+" "+st.color;}
     if(txt)txt.textContent=e.target.value?st.label:"Ketik password atau buat dengan generator di bawah.";
   }
   if(id==="genLen"){

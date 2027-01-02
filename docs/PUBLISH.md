@@ -7,3 +7,6 @@
 5. Rilis berikutnya: naikkan versi serentak di `src-tauri/tauri.conf.json`, `package.json`, dan `src-tauri/Cargo.toml`, lalu commit lagi.
 
 Catatan: KeyNest memakai package `app.keynest.vault`, jadi terpasang sebagai aplikasi baru (data aplikasi nama lama tidak ikut terbawa).
+
+
+Android: `scripts/patch-android.py` memasang `FLAG_SECURE` native di `MainActivity` (onCreate + onResume), jembatan simpan PDF recovery native (`ACTION_CREATE_DOCUMENT`, karena Android WebView mengabaikan unduhan Blob) saat workflow/local build membuat proyek Android, menghapus izin INTERNET, mematikan cleartext, dan `allowBackup=false`. Workflow gagal bila patch tidak terpasang.

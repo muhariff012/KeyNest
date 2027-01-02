@@ -39,16 +39,23 @@ jobs:
       - name: Tauri CLI
         run: npm install -g @tauri-apps/cli@^2
       - run: cargo fetch --locked --manifest-path src-tauri/Cargo.toml
-      - name: Buat proyek Android, ikon KeyNest, hapus izin INTERNET
+      - name: Buat proyek Android, ikon KeyNest, FLAG_SECURE, simpan PDF native, hapus izin INTERNET
         run: |
           set -euo pipefail
           tauri android init --ci
           tauri icon src-tauri/icons/icon.png
+          python3 scripts/patch-android.py
           MANIFEST=src-tauri/gen/android/app/src/main/AndroidManifest.xml
-          sed -i '/android.permission.INTERNET/d' "$MANIFEST"
-          sed -i 's/android:usesCleartextTraffic="[^"]*"/android:usesCleartextTraffic="false"/' "$MANIFEST"
+          MAIN_ACTIVITY="$(find src-tauri/gen/android -name MainActivity.kt | head -1)"
+          test -n "$MAIN_ACTIVITY"
+          grep -q 'WindowManager.LayoutParams.FLAG_SECURE' "$MAIN_ACTIVITY"
+          grep -q 'applySecureWindow()' "$MAIN_ACTIVITY"
+          grep -q 'Intent.ACTION_CREATE_DOCUMENT' "$MAIN_ACTIVITY"
+          grep -q 'KeyNestNative' "$MAIN_ACTIVITY"
+          grep -q 'RecoveryPdfBridge' src-tauri/gen/android/app/proguard-rules.pro
           ! grep -q 'android.permission.INTERNET' "$MANIFEST"
           grep -q 'usesCleartextTraffic="false"' "$MANIFEST"
+          grep -q 'allowBackup="false"' "$MANIFEST"
       - name: Bangun APK arm64
         run: tauri android build --apk --target aarch64 --ci
       - name: Tanda tangan dan verifikasi offline
@@ -98,4 +105,4 @@ jobs:
           fi
           gh release create "v$VERSION" release/*.apk release/SHA256SUMS \
             --title "KeyNest v$VERSION" \
-            --notes "KeyNest v$VERSION — pengelola password lokal, offline penuh tanpa izin INTERNET. Ikon akun dibuat lokal dari huruf awal nama."
+            --notes "KeyNest v$VERSION — pengelola password lokal, offline penuh tanpa izin INTERNET, anti-screenshot FLAG_SECURE, PDF recovery disimpan native lewat pemilih lokasi Android. Ikon akun dibuat lokal dari huruf awal nama."

@@ -14,7 +14,7 @@ bersarang. Semua data terenkripsi di HP sendiri, tanpa server dan tanpa akun.
   utama di Pengaturan. Foto profil bisa diganti di Pengaturan.
 - Navigasi bawah (bottom footer) terkunci di bawah layar; hanya area konten
   yang bergulir.
-- Lupa password utama: 5 recovery code acak 15 karakter (bisa diunduh PDF)
+- Lupa password utama: 5 recovery code acak 15 karakter (disimpan sebagai PDF lewat pemilih lokasi Android)
   atau menjawab 3 pertanyaan (hobi, makanan kesukaan, umur).
 - Generator password, analisis keamanan (lemah / dipakai ulang / lama),
   pencarian, auto-lock, salin password dengan pembersihan clipboard.
@@ -55,3 +55,6 @@ APK rilis untuk publik harus ditandatangani keystore sendiri.
 ## Lisensi
 
 MIT. Elemen visual original; gaya layar terinspirasi referensi pengguna.
+
+
+Android: `scripts/patch-android.py` memasang `FLAG_SECURE` native di `MainActivity` (onCreate + onResume), jembatan simpan PDF recovery native (`ACTION_CREATE_DOCUMENT`, karena Android WebView mengabaikan unduhan Blob) saat workflow/local build membuat proyek Android, menghapus izin INTERNET, mematikan cleartext, dan `allowBackup=false`. Workflow gagal bila patch tidak terpasang.

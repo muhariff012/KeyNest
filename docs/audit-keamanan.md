@@ -1,4 +1,4 @@
-# Audit Keamanan KeyNest v1.1.1
+# Audit Keamanan KeyNest v1.1.3
 
 Metode: skill `security-review` + `performing-cryptographic-audit-of-application`
 (pemeriksaan manual kode Rust/frontend, dependensi, dan model ancaman).
@@ -57,3 +57,6 @@ Ini audit ahli lokal, bukan sertifikasi pihak ketiga.
   kembali. Tidak ada pintu belakang, sesuai desain.
 - Belum ada biometrik, sinkronisasi, autofill, atau audit pihak ketiga.
 - APK uji debug-signed; rilis publik perlu keystore sendiri.
+
+
+Android: `scripts/patch-android.py` memasang `FLAG_SECURE` native di `MainActivity` (onCreate + onResume) saat workflow/local build membuat proyek Android, menghapus izin INTERNET, mematikan cleartext, dan `allowBackup=false`. Workflow gagal bila patch tidak terpasang.
